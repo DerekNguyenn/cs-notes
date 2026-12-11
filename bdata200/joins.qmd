@@ -91,7 +91,7 @@ counties |> filter(is.na(county_id))
 |:---------------|:--------------------------------|:----------------------|
 | One-to-one | Each row matches at most one row on the other side | County → one population value |
 | One-to-many | One row can match several rows | County → its programs |
-| Many-to-many | Rows on both sides can match several rows | Students ↔ courses |
+| Many-to-many | Rows on both sides can match several rows | Students and courses |
 
 A one-to-many join **adds rows**: Alder appears twice after joining `programs` because it has two programs. State what you expect so dplyr can warn you:
 

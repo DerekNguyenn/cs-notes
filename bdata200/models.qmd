@@ -34,7 +34,7 @@ Correlation (*r*) measures the **direction** and **strength** of a **linear** re
 
 - Positive: big x goes with big y. Negative: big x goes with small y
 - Near 0: little *linear* relationship, **not** "no relationship"
-- !! A U-shaped curve can have *r* ≈ 0 even though y depends completely on x. Always look at the plot first.
+- !! A U-shaped curve can have an *r* near 0 even though y depends completely on x. Always look at the plot first.
 
 ```{r}
 cor(mpg$displ, mpg$hwy)

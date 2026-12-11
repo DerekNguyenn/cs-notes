@@ -51,7 +51,7 @@ The wording also decides the method:
 - **Confounding variable:** a third variable related to both the predictor and the outcome (e.g. screen time could affect both sleep and GPA)
 - **Before-and-after** comparisons with no comparison group can't separate the change from everything else that changed (season, prices, marketing)
 
-!! **Random assignment ≠ random sampling**
+!! **Random assignment is not random sampling**
 
 - Random **assignment** (who gets which treatment) → supports **causal** conclusions
 - Random **sampling** (who is in the study) → supports **generalizing** to the population
