@@ -187,6 +187,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">Course home</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bdata200/examples-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Topic &amp; Example Guide</span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
@@ -522,7 +528,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="cleaning-messy-survey-answers" class="level2">
 <h2 class="anchored" data-anchor-id="cleaning-messy-survey-answers">Cleaning Messy Survey Answers</h2>
-<p>The raw class survey had free-text answers like <code>"45 minutes"</code>, <code>"1 hr"</code>, and <code>"30"</code> in a minutes column. Write the cleaning steps in order before coding:</p>
+<p>The raw class survey had free-text answers like <code>"45 minutes"</code>, <code>"1 hr"</code>, and <code>"30"</code> in a minutes column. Write the cleaning steps in order before coding.</p>
+<p><strong>What the code does and why:</strong> <code>str_to_lower()</code>, <code>str_detect()</code> and <code>parse_number()</code> turn free-text answers into one numerical column in the same unit. I use this when people typed their own answers, because <code>mean()</code> can’t use <code>"45 minutes"</code>.</p>
 <p><strong>Pseudocode:</strong></p>
 <ol type="1">
 <li>Make everything lowercase so <code>"Hr"</code> and <code>"hr"</code> match</li>
@@ -571,6 +578,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 1 idk             1</code></pre>
 </div>
 </div>
+<p><strong>Reading the output:</strong> compare <code>routine_min</code> (what people typed) to <code>minutes</code> (what I can analyze). <code>"1.5 hours"</code> became 90 and <code>"2 Hrs"</code> became 120, so the hour rule works. The second table lists every answer that didn’t convert, which is only <code>"idk"</code>.</p>
 <ul>
 <li><code>"idk"</code> has no number, so it stays <code>NA</code>. Making up a value would be guessing.</li>
 <li>!! <code>parse_number()</code> keeps only the <strong>first</strong> number, so <code>"1 hr 30 min"</code> would become 60 minutes instead of 90. Check the unique answers first (<code>count(routine_min)</code>) to see which formats are actually in the data.</li>

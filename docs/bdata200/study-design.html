@@ -152,6 +152,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Course home</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bdata200/examples-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Topic &amp; Example Guide</span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
@@ -326,10 +332,12 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#sec-study-design" id="toc-sec-study-design" class="nav-link active" data-scroll-target="#sec-study-design">Study Design &amp; Data Ethics</a>
   <ul class="collapse">
+  <li><a href="#research-questions" id="toc-research-questions" class="nav-link" data-scroll-target="#research-questions">Data and Research Questions</a></li>
   <li><a href="#study-designs" id="toc-study-designs" class="nav-link" data-scroll-target="#study-designs">Study Designs</a></li>
   <li><a href="#ways-to-collect-data" id="toc-ways-to-collect-data" class="nav-link" data-scroll-target="#ways-to-collect-data">Ways to Collect Data</a></li>
   <li><a href="#consent-privacy" id="toc-consent-privacy" class="nav-link" data-scroll-target="#consent-privacy">Consent &amp; Privacy</a></li>
   <li><a href="#writing-unbiased-survey-questions" id="toc-writing-unbiased-survey-questions" class="nav-link" data-scroll-target="#writing-unbiased-survey-questions">Writing Unbiased Survey Questions</a></li>
+  <li><a href="#resources" id="toc-resources" class="nav-link" data-scroll-target="#resources">Resources</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -344,6 +352,109 @@ ul.task-list li input[type="checkbox"] {
 <h1>Study Design &amp; Data Ethics</h1>
 <p><em>From the 10/28 in-class activity (Day 9)</em></p>
 <p>The design of a study decides which conclusions the data can support, before any code is written.</p>
+<section id="research-questions" class="level2">
+<h2 class="anchored" data-anchor-id="research-questions">Data and Research Questions</h2>
+<p>Data are measurements made by someone, for some reason. Before using a dataset, I want to know:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 61%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Ask</th>
+<th style="text-align: left;">Example: the ship data in my Data Story</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">What is <strong>one row</strong>? (the case)</td>
+<td style="text-align: left;">One large ship on one day</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">What are the <strong>variables</strong>, and are they categorical or numerical?</td>
+<td style="text-align: left;">Season (categorical); average speed in knots and length in meters (numerical)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Who</strong> collected it, and <strong>why</strong>?</td>
+<td style="text-align: left;">Ships broadcast their position so they don’t collide. Nobody collected it to study whales.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Who or what is <strong>missing</strong>?</td>
+<td style="text-align: left;">Ships of 108 m or less, other routes, and any day I didn’t download</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">What is the <strong>population</strong>, and what is the <strong>sample</strong>?</td>
+<td style="text-align: left;">All large ships in the channel; the ones that passed on 24 weekdays</td>
+</tr>
+</tbody>
+</table>
+<p>A good research question can be answered with data I can actually get. It names <strong>who or what</strong> is being studied, the <strong>outcome</strong>, the <strong>comparison</strong>, and the <strong>place and time</strong>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 50%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Version</th>
+<th style="text-align: left;">Research question</th>
+<th style="text-align: left;">Problem</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Too broad</td>
+<td style="text-align: left;">Are ships bad for whales?</td>
+<td style="text-align: left;">“Bad” can’t be measured, and no place or time is given</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Better</td>
+<td style="text-align: left;">Do ships slow down for whales?</td>
+<td style="text-align: left;">Which ships? Slow down to what speed, and compared to when?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Answerable</td>
+<td style="text-align: left;">In the Santa Barbara Channel, do large ships slow to 10 knots during whale season more often than the rest of the year?</td>
+<td style="text-align: left;">None: the outcome, comparison, place and time are all there</td>
+</tr>
+</tbody>
+</table>
+<p>The wording also decides the method:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Type of question</th>
+<th style="text-align: left;">Sounds like</th>
+<th style="text-align: left;">What it needs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Describe</strong></td>
+<td style="text-align: left;">What share of trips were slow?</td>
+<td style="text-align: left;">Summaries and plots (<a href="../bdata200/eda.html">EDA</a>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Compare / relate</strong></td>
+<td style="text-align: left;">Do speeds differ by season?</td>
+<td style="text-align: left;">A comparison plus a check against chance (<a href="../bdata200/hypothesis-testing.html">Hypothesis Testing</a>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Cause</strong></td>
+<td style="text-align: left;">Does the program <em>make</em> ships slow down?</td>
+<td style="text-align: left;">A randomized experiment, or very careful wording</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Predict</strong></td>
+<td style="text-align: left;">Which group does a new case belong to?</td>
+<td style="text-align: left;">A model tested on new data (<a href="../bdata200/classification.html">Classification</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>!! My ship question is a <strong>compare</strong> question. The answer can be “slower in season,” but not “slower <strong>because of</strong> the program,” since March and August also differ in weather and traffic.</p>
+</section>
 <section id="study-designs" class="level2">
 <h2 class="anchored" data-anchor-id="study-designs">Study Designs</h2>
 <table class="caption-top table">
@@ -392,7 +503,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Confounding variable:</strong> a third variable related to both the predictor and the outcome (e.g.&nbsp;screen time could affect both sleep and GPA)</li>
 <li><strong>Before-and-after</strong> comparisons with no comparison group can’t separate the change from everything else that changed (season, prices, marketing)</li>
 </ul>
-<p>!! <strong>Random assignment ≠ random sampling</strong></p>
+<p>!! <strong>Random assignment is not random sampling</strong></p>
 <ul>
 <li>Random <strong>assignment</strong> (who gets which treatment) → supports <strong>causal</strong> conclusions</li>
 <li>Random <strong>sampling</strong> (who is in the study) → supports <strong>generalizing</strong> to the population</li>
@@ -505,6 +616,13 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+</section>
+<section id="resources" class="level2">
+<h2 class="anchored" data-anchor-id="resources">Resources</h2>
+<ul>
+<li><a href="https://openintro-ims.netlify.app/data-hello.html">IMS Ch. 1: Hello data</a>: cases, variable types, and explanatory vs.&nbsp;response variables</li>
+<li><a href="https://openintro-ims.netlify.app/data-design.html">IMS Ch. 2: Study design</a>: sampling, experiments and observational studies</li>
+</ul>
 
 
 </section>

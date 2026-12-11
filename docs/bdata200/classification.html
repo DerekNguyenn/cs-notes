@@ -216,6 +216,12 @@ window.Quarto = {
  <span class="menu-text">Course home</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bdata200/examples-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Topic &amp; Example Guide</span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
@@ -390,6 +396,7 @@ window.Quarto = {
   <ul>
   <li><a href="#sec-classification" id="toc-sec-classification" class="nav-link active" data-scroll-target="#sec-classification">Classification with k-Nearest Neighbors</a>
   <ul class="collapse">
+  <li><a href="#machine-learning" id="toc-machine-learning" class="nav-link" data-scroll-target="#machine-learning">Where This Fits in Machine Learning</a></li>
   <li><a href="#the-k-nn-algorithm" id="toc-the-k-nn-algorithm" class="nav-link" data-scroll-target="#the-k-nn-algorithm">The k-NN Algorithm</a></li>
   <li><a href="#worked-example-the-mystery-fruit-1-variable" id="toc-worked-example-the-mystery-fruit-1-variable" class="nav-link" data-scroll-target="#worked-example-the-mystery-fruit-1-variable">Worked Example: The Mystery Fruit (1 variable)</a></li>
   <li><a href="#worked-example-which-album-is-purple-rain-closest-to-2-variables" id="toc-worked-example-which-album-is-purple-rain-closest-to-2-variables" class="nav-link" data-scroll-target="#worked-example-which-album-is-purple-rain-closest-to-2-variables">Worked Example: Which Album Is Purple Rain Closest To? (2 variables)</a></li>
@@ -414,6 +421,45 @@ window.Quarto = {
 <h1>Classification with k-Nearest Neighbors</h1>
 <p><em>From the 11/18 in-class activity (Day 14) and the 11/23 take-home activity (Day 15)</em></p>
 <p><strong>Classification</strong> means predicting a <strong>category</strong> (fruit type, album) for a new case from cases whose category I already know. k-nearest neighbors (k-NN) does this by finding the known cases that are <strong>most similar</strong> to the new one and letting them vote.</p>
+<section id="machine-learning" class="level2">
+<h2 class="anchored" data-anchor-id="machine-learning">Where This Fits in Machine Learning</h2>
+<p><strong>Machine learning</strong> means letting a computer find patterns in example data and use them on new cases, instead of me writing the rules by hand. I never told the model “quiet songs are <em>folklore</em>.” It worked that out from the songs it was given.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">What it learns from</th>
+<th style="text-align: left;">Output</th>
+<th style="text-align: left;">Example in my notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Supervised</strong>: classification</td>
+<td style="text-align: left;">Cases with known <strong>categories</strong></td>
+<td style="text-align: left;">A category</td>
+<td style="text-align: left;">k-NN on this page</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Supervised</strong>: regression</td>
+<td style="text-align: left;">Cases with known <strong>numbers</strong></td>
+<td style="text-align: left;">A number</td>
+<td style="text-align: left;">Predicting exam scores with <code>lm()</code> (<a href="../bdata200/models.html">Models</a>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Unsupervised</strong></td>
+<td style="text-align: left;">Cases with <strong>no</strong> known answer</td>
+<td style="text-align: left;">Groups the computer finds itself</td>
+<td style="text-align: left;">Not covered in these notes</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Features</strong> are the variables used to predict (seeds, loudness). The <strong>label</strong> is the answer being predicted (fruit type, album).</li>
+<li>Inference asks “is this pattern real, or just chance?” Machine learning asks “how well can I predict a case I haven’t seen?” That’s why it’s judged by accuracy on <strong>new</strong> data and not by a p-value.</li>
+<li>!! A model only knows its examples. This one can only ever answer <em>1989</em>, <em>folklore</em> or <em>Midnights</em>, even for a song that belongs on none of them.</li>
+</ul>
+</section>
 <section id="the-k-nn-algorithm" class="level2">
 <h2 class="anchored" data-anchor-id="the-k-nn-algorithm">The k-NN Algorithm</h2>
 <ol type="1">
@@ -463,18 +509,20 @@ window.Quarto = {
 <section id="worked-example-the-mystery-fruit-1-variable" class="level2">
 <h2 class="anchored" data-anchor-id="worked-example-the-mystery-fruit-1-variable">Worked Example: The Mystery Fruit (1 variable)</h2>
 <p><strong>Question:</strong> A newly discovered fruit has 10 seeds. Is it a berry, citrus, drupe, or pome?</p>
+<p><strong>What the code does and why:</strong> <code>mutate()</code> measures how far each known fruit is from the mystery one, <code>slice_min()</code> keeps the closest, and <code>count()</code> holds the vote. I use k-NN when I have cases with known categories and want to label a new one, and being similar on the variables should mean being in the same category.</p>
 <p><strong>Pseudocode:</strong> distance = |seeds − 10| for every known fruit → sort by distance → <span class="math inline">\(k = \lceil \sqrt{n} \rceil\)</span> → count the classes among the k closest → majority wins.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>fruit <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/fruits-data.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>mystery_seeds <span class="ot">&lt;-</span> <span class="dv">10</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>fruit_dist <span class="ot">&lt;-</span> fruit <span class="sc">|&gt;</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">distance =</span> <span class="fu">abs</span>(num_seeds <span class="sc">-</span> mystery_seeds)) <span class="sc">|&gt;</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(distance)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">distance =</span> <span class="fu">abs</span>(num_seeds <span class="sc">-</span> mystery_seeds)) <span class="sc">|&gt;</span> <span class="co"># gap in seed count</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(distance)                                    <span class="co"># most similar first</span></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>fruit_dist <span class="sc">|&gt;</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(name, category, num_seeds, distance) <span class="sc">|&gt;</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">7</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># look at the neighbors before voting</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>fruit_dist <span class="sc">|&gt;</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(name, category, num_seeds, distance) <span class="sc">|&gt;</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">7</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 7 × 4
   name       category num_seeds distance
@@ -505,6 +553,7 @@ window.Quarto = {
 2 citrus       2</code></pre>
 </div>
 </div>
+<p><strong>Reading the output:</strong> In the first table, a distance of 0 means the same number of seeds as the mystery fruit. In the last table, <code>n</code> is the number of votes each category got from the k closest fruits.</p>
 <p><strong>Answer:</strong> With k = 5, the closest fruits are 3 pomes and 2 citrus fruits, so the Mystery Fruit is classified as a <strong>pome</strong>.</p>
 <ul>
 <li>Changing k changed the answer in class. With the 12-fruit worksheet: k = 3 → citrus (2–1), k = 5 → pome (3–2), k = 4 → a 2–2 tie</li>
@@ -516,6 +565,7 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="worked-example-which-album-is-purple-rain-closest-to-2-variables">Worked Example: Which Album Is Purple Rain Closest To? (2 variables)</h2>
 <p>Taylor Swift covered “Purple Rain” and wants it on whichever of <em>1989</em>, <em>folklore</em>, or <em>Midnights</em> it’s most similar to, based on Spotify’s <strong>danceability</strong> and <strong>loudness</strong> (both rescaled to 0–100 in this dataset).</p>
 <p><strong>Question:</strong> Using the 5 nearest songs, which album should Purple Rain go on?</p>
+<p><strong>What the code does and why:</strong> Same idea as the fruit, but with two variables, so the distance is a straight line on a scatterplot (the Pythagorean theorem). I use Euclidean distance whenever similarity depends on more than one number.</p>
 <p><strong>Pseudocode:</strong> Euclidean distance from Purple Rain to every song → 5 smallest → count albums → majority wins.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>songs <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/taylor-swift-spotify-metrics.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
@@ -524,11 +574,11 @@ window.Quarto = {
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>nearest <span class="ot">&lt;-</span> songs <span class="sc">|&gt;</span></span>
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">dx =</span> Danceability <span class="sc">-</span> purple_rain[<span class="st">"danceability"</span>],</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">dx =</span> Danceability <span class="sc">-</span> purple_rain[<span class="st">"danceability"</span>], <span class="co"># horizontal gap</span></span>
 <span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">dy =</span> Loudness <span class="sc">-</span> purple_rain[<span class="st">"loudness"</span>],</span>
 <span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">distance =</span> <span class="fu">sqrt</span>(dx<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> dy<span class="sc">^</span><span class="dv">2</span>) <span class="co"># squaring removes the sign, so no abs() needed</span></span>
 <span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_min</span>(distance, <span class="at">n =</span> <span class="dv">5</span>)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_min</span>(distance, <span class="at">n =</span> <span class="dv">5</span>) <span class="co"># the 5 nearest neighbors</span></span>
 <span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>nearest <span class="sc">|&gt;</span> <span class="fu">select</span>(Track, Album, distance)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -541,7 +591,8 @@ window.Quarto = {
 4 this is me trying      folklore     29.4
 5 epiphany               folklore     30.7</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>nearest <span class="sc">|&gt;</span> <span class="fu">count</span>(Album, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># each neighbor votes for its own album</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>nearest <span class="sc">|&gt;</span> <span class="fu">count</span>(Album, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 2
   Album        n
@@ -550,6 +601,7 @@ window.Quarto = {
 2 1989         1</code></pre>
 </div>
 </div>
+<p><strong>Reading the output:</strong> The first table lists the neighbors from closest to farthest. The distances have no unit. They only mean something compared to each other. The second table is the vote.</p>
 <p><strong>Answer:</strong> 4 of the 5 closest songs are on <em>folklore</em>, so Purple Rain goes on <strong>folklore</strong>. That’s stronger evidence than just the single closest song (my tears ricochet), because one song can be unusual for its album.</p>
 </section>
 <section id="training-and-testing" class="level2">

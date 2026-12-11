@@ -187,6 +187,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">Course home</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bdata200/examples-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Topic &amp; Example Guide</span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
@@ -369,6 +375,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#vectors-and-c" id="toc-vectors-and-c" class="nav-link" data-scroll-target="#vectors-and-c">Vectors and <code>c()</code></a></li>
   <li><a href="#matching-several-values-in" id="toc-matching-several-values-in" class="nav-link" data-scroll-target="#matching-several-values-in">Matching Several Values: <code>%in%</code></a></li>
   <li><a href="#storing-values-in-variables" id="toc-storing-values-in-variables" class="nav-link" data-scroll-target="#storing-values-in-variables">Storing Values in Variables</a></li>
+  <li><a href="#worked-example-importing-and-inspecting-the-titanic-data" id="toc-worked-example-importing-and-inspecting-the-titanic-data" class="nav-link" data-scroll-target="#worked-example-importing-and-inspecting-the-titanic-data">Worked Example: Importing and Inspecting the Titanic Data</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -720,6 +727,92 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>!! Typing a result by hand (<code>78.46 - 72.46</code>) breaks as soon as the data change. Compute it and save it instead.</li>
 <li>Names: lowercase with <code>_</code> (snake_case), and not the same as a column name. A variable called <code>dest</code> gets confusing inside <code>filter()</code>.</li>
 </ul>
+</section>
+<section id="worked-example-importing-and-inspecting-the-titanic-data" class="level2">
+<h2 class="anchored" data-anchor-id="worked-example-importing-and-inspecting-the-titanic-data">Worked Example: Importing and Inspecting the Titanic Data</h2>
+<p><em>From the 10/12 in-class activity (Day 4)</em></p>
+<p><strong>Question:</strong> What’s in the Titanic passenger file, and is it ready to analyze?</p>
+<p><strong>What the code does and why:</strong> <code>read_csv()</code> turns the file into a tibble, then a few one-line checks show me the size, the column types, the missing values and any repeated names. I run these before anything else because every later result depends on them. A number stored as text or a column full of <code>NA</code>s is easy to fix now and hard to notice later.</p>
+<p><strong>Pseudocode:</strong> import → check size and types → count missing values → count categories → look for duplicates</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># import: the path is relative to this .qmd, so it works on any computer</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>titanic <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/titanic.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="co"># size, column types and the first few values of each column</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(titanic)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 1,309
+Columns: 5
+$ name     &lt;chr&gt; "Abbing, Mr. Anthony", "Abbott, Master. Eugene Joseph", "Abbo…
+$ survival &lt;chr&gt; "Died", "Died", "Died", "Survived", "Survived", "Survived", "…
+$ sex      &lt;chr&gt; "Male", "Male", "Male", "Female", "Female", "Male", "Male", "…
+$ class    &lt;chr&gt; "Third", "Third", "Third", "Third", "Third", "Third", "Second…
+$ age      &lt;dbl&gt; 42.0000, 13.0000, 16.0000, 35.0000, 16.0000, 25.0000, 30.0000…</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># missing values in every column</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>titanic <span class="sc">|&gt;</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="fu">across</span>(<span class="fu">everything</span>(), <span class="sc">~</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(.))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 5
+   name survival   sex class   age
+  &lt;int&gt;    &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt;
+1     0        0     0     0   263</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># are the missing ages spread evenly across classes?</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>titanic <span class="sc">|&gt;</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(class) <span class="sc">|&gt;</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">passengers =</span> <span class="fu">n</span>(), <span class="at">pct_missing_age =</span> <span class="fu">mean</span>(<span class="fu">is.na</span>(age)) <span class="sc">*</span> <span class="dv">100</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 3
+  class  passengers pct_missing_age
+  &lt;chr&gt;       &lt;int&gt;           &lt;dbl&gt;
+1 First         323           12.1 
+2 Second        277            5.78
+3 Third         709           29.3 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># categories: any misspellings or unexpected values?</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>titanic <span class="sc">|&gt;</span> <span class="fu">count</span>(survival)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 2
+  survival     n
+  &lt;chr&gt;    &lt;int&gt;
+1 Died       809
+2 Survived   500</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># do any names appear more than once?</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>titanic <span class="sc">|&gt;</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(name) <span class="sc">|&gt;</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">n</span>() <span class="sc">&gt;</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 5
+# Groups:   name [2]
+  name                 survival sex    class   age
+  &lt;chr&gt;                &lt;chr&gt;    &lt;chr&gt;  &lt;chr&gt; &lt;dbl&gt;
+1 Connolly, Miss. Kate Survived Female Third  22  
+2 Connolly, Miss. Kate Died     Female Third  30  
+3 Kelly, Mr. James     Died     Male   Third  34.5
+4 Kelly, Mr. James     Died     Male   Third  44  </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># range of the only numerical column</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(titanic<span class="sc">$</span>age)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.     NAs 
+ 0.1667 21.0000 28.0000 29.8811 39.0000 80.0000     263 </code></pre>
+</div>
+</div>
+<p><strong>Reading the output:</strong></p>
+<ul>
+<li><code>glimpse()</code>: 1,309 rows and 5 columns. One row is one passenger. <code>age</code> is <code>&lt;dbl&gt;</code>, so I can take its mean. The other four are <code>&lt;chr&gt;</code>.</li>
+<li>Missing values: only <code>age</code> has any, but there are 263 of them (about 20%). They aren’t spread evenly: 29% of third class is missing an age, compared to 6% of second class.</li>
+<li><code>count(survival)</code>: exactly two clean categories, so <code>survival == "Survived"</code> will catch everyone who lived.</li>
+<li>Repeated names: two names appear twice, but the ages are different, so they look like different people who share a name. I keep them.</li>
+<li><code>summary()</code>: ages run from 0.17 (a 2-month-old) to 80. Values under 1 are babies. Ages like 34.5 look like estimates, not errors.</li>
+</ul>
+<p><strong>Answer:</strong> The file is tidy and the types are right. The one problem is <code>age</code>: any result that uses it leaves out a fifth of the passengers, and third class most of all.</p>
 
 
 </section>

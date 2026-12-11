@@ -152,6 +152,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Course home</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bdata200/examples-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Topic &amp; Example Guide</span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
@@ -326,14 +332,10 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#sec-reflection" id="toc-sec-reflection" class="nav-link active" data-scroll-target="#sec-reflection">Reflection &amp; To-do</a>
   <ul class="collapse">
-  <li><a href="#notes-3-reflection" id="toc-notes-3-reflection" class="nav-link" data-scroll-target="#notes-3-reflection">Notes #3 Reflection</a></li>
-  <li><a href="#notes-2-reflection" id="toc-notes-2-reflection" class="nav-link" data-scroll-target="#notes-2-reflection">Notes #2 Reflection</a></li>
+  <li><a href="#notes-5-reflection" id="toc-notes-5-reflection" class="nav-link" data-scroll-target="#notes-5-reflection">Notes #5 Reflection</a></li>
+  <li><a href="#notes-3-reflection-archived" id="toc-notes-3-reflection-archived" class="nav-link" data-scroll-target="#notes-3-reflection-archived">Notes #3 Reflection (archived)</a></li>
+  <li><a href="#notes-2-reflection-archived" id="toc-notes-2-reflection-archived" class="nav-link" data-scroll-target="#notes-2-reflection-archived">Notes #2 Reflection (archived)</a></li>
   <li><a href="#notes-1-reflection-archived" id="toc-notes-1-reflection-archived" class="nav-link" data-scroll-target="#notes-1-reflection-archived">Notes #1 Reflection (archived)</a></li>
-  <li><a href="#to-do-list" id="toc-to-do-list" class="nav-link" data-scroll-target="#to-do-list">To-do List</a>
-  <ul class="collapse">
-  <li><a href="#notes-2---october-29-2026" id="toc-notes-2---october-29-2026" class="nav-link" data-scroll-target="#notes-2---october-29-2026">Notes #2 - October 29, 2026</a></li>
-  <li><a href="#done-since-notes-1" id="toc-done-since-notes-1" class="nav-link" data-scroll-target="#done-since-notes-1">Done since Notes #1</a></li>
-  </ul></li>
   </ul></li>
   </ul>
 </nav>
@@ -346,8 +348,25 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="sec-reflection" class="level1">
 <h1>Reflection &amp; To-do</h1>
-<section id="notes-3-reflection" class="level2">
-<h2 class="anchored" data-anchor-id="notes-3-reflection">Notes #3 Reflection</h2>
+<section id="notes-5-reflection" class="level2">
+<h2 class="anchored" data-anchor-id="notes-5-reflection">Notes #5 Reflection</h2>
+<ol type="1">
+<li><p><strong>How has your understanding of what it means to work with data changed throughout this course? What do you now consider when approaching a dataset that you might not have considered before?</strong></p>
+<p>When I took my first introductory statistics class, I often felt like the data sets I was working on were an afterthought and merely something to crunch numbers on into the homework platform. Learning to program in R, as well as getting to choose on a topic I care about for our data story, really helped bridge that disconnect.</p>
+<p>Going forward, one consideration I want to be more cognizant about making when approaching a dataset is how it was designed and who made it. A good analysis and visualization(s) starts from the source, so a couple things I’ve started looking out for are the authors/organizations involved, units used, how missing values are coded, and what one row represents.</p></li>
+<li><p><strong>Which data skill or technique from this course do you think will be most useful to you in the future? Explain why and describe a situation in which you might use it.</strong></p>
+<p>My biggest takeaway from this course is how much planning goes into data wrangling and cleaning. I often think back to the first lecture we had about how computers are very literal with the instructions given, and another one where we broke out into small groups to discuss how to clean a messy dataset. Taking this algorithmic approach, including drafting a plan before you even write a single line of code with pseudocode, diagrams, plain English, etc. is a very important problem-solving skill to develop.</p>
+<p>I also want to highlight how much great information was packed in Heather’s presentation about communicating to a non-technical audience. Although I can’t see myself going into data consulting as a career, there is no doubt in my mind that I will be working with less technically-inclined clients, colleagues, and supervisors — that is just the nature of working in an interdisciplinary field. Outside of data, knowing your audience and tailoring the content you present to them is a valuable skill so what you’re trying to communicate doesn’t get lost in the jargon.</p></li>
+<li><p><strong>What is something about working with data that you find challenging or that you would like to learn more about? What steps would you take to address that challenge?</strong></p>
+<p>Although it was only for two class sessions, I think the introduction to machine learning and its algorithms were very fascinating. I’m actually unsure of exactly where I would go to dive deeper — Independent study? The higher level computer science courses at UW Bothell? More math? — machine learning in general feels like such a broad topic that I would need to be more specific with what I want to learn, so I am open to ideas!</p>
+<p>One thing I discovered during this course is that I love the underlying math involved in some <code>dplyr</code> verbs and other stuff in <code>tidyverse</code> such as the joins, pivot, and mutate. This quarter I happened to take introductory linear algebra alongside my data courses, so a lot of my interests were pointing to topics related to matrices like set theory, how a table is structured, and how it can be transformed.</p></li>
+<li><p><strong>Think about a data visualization, analysis, or conclusion you encountered this quarter. What is one thing you would now look at more critically than you would have at the beginning of the course?</strong></p>
+<p>I can’t remember if this was from the 200 or 232 class, but I thought about the Kristen Gilbert case while thinking about this question. In particular, in a high-stakes criminal case like this one, it is <em>very easy</em> to misrepresent the data in a court room or on the news. I’ve noticed throughout the quarter when Dr.&nbsp;Lisinker asks the class about reporting a proportion, she would make sure we are very specific about what’s the numerator and denominator. Compare “40 vs.&nbsp;34 deaths” with “15.5% vs.&nbsp;2.4% of shifts.” The counts make the two groups look almost even, but the proportions show that a death was about 6 times as likely on one of her shifts, because she worked far fewer shifts.</p>
+<p>Cases like these have made me more critical, if not skeptical, about figures being reported. Going forward, I’m taking extra care in doing my due diligence with determining out of how many, and are the groups being compared actually alike. And, of course, is the claim causal or an association? What kind of claims does the data and design allow?</p></li>
+</ol>
+</section>
+<section id="notes-3-reflection-archived" class="level2">
+<h2 class="anchored" data-anchor-id="notes-3-reflection-archived">Notes #3 Reflection (archived)</h2>
 <ol type="1">
 <li><p><strong>What has been the most challenging non-coding concept or topic thus far? Do you have any lingering questions?</strong></p>
 <p>Day 15’s activity on classifying Taylor Swift albums was the most challenging non-coding topic so far. I think the concepts presented were so interesting that I wished this could’ve been done in-class. As such, I hope we can at least briefly talk about it next week after Thanksgiving break!</p>
@@ -366,8 +385,8 @@ ul.task-list li input[type="checkbox"] {
 <p>I’m fairly confident I can communicate what I’ve learned to a non-technical audience. Tutoring gave me a lot of practice explaining ideas to people with very different backgrounds. I also think it’s one of the most important skills the School of Interdisciplinary Arts &amp; Sciences asks its students to develop, especially in data studies, where an analysis is only useful if the people relying on it can understand what it means.</p></li>
 </ol>
 </section>
-<section id="notes-2-reflection" class="level2">
-<h2 class="anchored" data-anchor-id="notes-2-reflection">Notes #2 Reflection</h2>
+<section id="notes-2-reflection-archived" class="level2">
+<h2 class="anchored" data-anchor-id="notes-2-reflection-archived">Notes #2 Reflection (archived)</h2>
 <ol type="1">
 <li><p><strong>What topics or concepts have been the most trouble since Notes #1?</strong></p>
 <p>I think one of the more notable topics introduced between Notes #1 and now was the section on joins. I can definitely see how incredibly useful they are when you’re working with multiple data sets, which is why it’s taken me more time to wrap my head around this concept. I think I did a pretty good job with my notes on joins, but I do want to start using it more on projects or activities to help me solidify my understanding.</p>
@@ -398,34 +417,8 @@ Day 6’s class activity on cleaning up data was also really informative. In a p
 <li><p><strong>What is something that I could do to help your learning in this class?</strong></p>
 <p>I already like the current flow of the pre-class readings and working on an in-class activity each session. The only minor feedback I have would be a request for you to prefix the activity .zips with the class section (ex. <code>200_Day5.zip</code>, <code>232_Day6.zip</code>). Since I’m in both of our BDATA sections, my activities get marked as a duplicate when I go to download them.</p></li>
 </ol>
-</section>
-<section id="to-do-list" class="level2">
-<h2 class="anchored" data-anchor-id="to-do-list">To-do List</h2>
-<section id="notes-2---october-29-2026" class="level3">
-<h3 class="anchored" data-anchor-id="notes-2---october-29-2026">Notes #2 - October 29, 2026</h3>
-<ul class="task-list">
-<li><label><input type="checkbox">Start syncing in-class activities to the GitHub repository for archiving and “deeper dives.”</label></li>
-<li><label><input type="checkbox" checked="">Complete the code implementation under <a href="../bdata200/tidying.html#cleaning-messy-survey-answers">Cleaning Messy Survey Answers</a></label></li>
-<li><label><input type="checkbox" checked="">Write a checklist for evaluating a join (<em>did the join actually do what it was supposed to do?</em>) (<a href="../bdata200/joins.html#join-checklist">Checking a Join</a>)</label></li>
-<li><label><input type="checkbox" checked="">Notes on <code>%in%</code> operator (<a href="../bdata200/basics.html#matching-several-values-in">Data Basics</a>)</label></li>
-<li><label><input type="checkbox" checked="">Notes on using the <code>c()</code> function (<a href="../bdata200/basics.html#vectors-and-c">Data Basics</a>)</label></li>
-<li><label><input type="checkbox" checked="">Storing values into variables: how and when its useful in R (<a href="../bdata200/basics.html#storing-values-in-variables">Data Basics</a>)</label></li>
-</ul>
-</section>
-<section id="done-since-notes-1" class="level3">
-<h3 class="anchored" data-anchor-id="done-since-notes-1">Done since Notes #1</h3>
-<ul class="task-list">
-<li><label><input type="checkbox" checked="">Replace longer code in table cells with real code chunks (<a href="../bdata200/plots.html">Plots</a>)</label></li>
-<li><label><input type="checkbox" checked="">Table of contents: the sidebar on the website, and <code>toc: true</code> in the PDF</label></li>
-<li><label><input type="checkbox" checked="">Chunk options <code>error</code>, <code>message</code>, <code>label</code>, <code>warning</code>, <code>echo</code>, <code>include</code> (<a href="../bdata200/workflow.html">Workflow</a>)</label></li>
-<li><label><input type="checkbox" checked="">Trend lines with <code>geom_smooth()</code> (<a href="../bdata200/plots.html">Plots</a>)</label></li>
-<li><label><input type="checkbox" checked="">EDA reading notes: center, spread, outliers, variation, covariation (<a href="../bdata200/eda.html">EDA</a>)</label></li>
-<li><label><input type="checkbox" checked="">Pseudocode before worked examples</label></li>
-<li><label><input type="checkbox" checked="">Look up the <code>&lt;-</code> vs <code>=</code> convention (<a href="../bdata200/workflow.html">Workflow</a>)</label></li>
-</ul>
 
 
-</section>
 </section>
 </section>
 

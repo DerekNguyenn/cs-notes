@@ -216,6 +216,12 @@ window.Quarto = {
  <span class="menu-text">Course home</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bdata200/examples-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Topic &amp; Example Guide</span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
@@ -480,6 +486,7 @@ window.Quarto = {
 <section id="worked-example-chocolate-vs.-butterscotch" class="level2">
 <h2 class="anchored" data-anchor-id="worked-example-chocolate-vs.-butterscotch">Worked Example: Chocolate vs.&nbsp;Butterscotch</h2>
 <p><strong>Question:</strong> Do chocolate chips and butterscotch chips take different amounts of time to melt in the mouth? (26 students, each randomly assigned one chip type, times in seconds.)</p>
+<p><strong>What the code does and why:</strong> The <code>infer</code> pipeline shuffles the chip labels 1,000 times to see how big a difference chance can make on its own. I use a test like this when two groups look different and I need to know if that gap is more than luck, especially with a small sample like 26 people.</p>
 <p><strong>Pseudocode:</strong></p>
 <ol type="1">
 <li>Find the observed difference in means (chocolate − butterscotch)</li>
@@ -607,6 +614,7 @@ Explanatory: Chip (factor)
 <ul>
 <li>The two p-values differ a little. By hand counts shuffles in <strong>both</strong> tails. <code>get_p_value()</code> takes the smaller tail and <strong>doubles</strong> it. With a symmetric null distribution they’re close, and either one is fine. Just say which one I used.</li>
 </ul>
+<p><strong>Reading the output:</strong> The histogram is centered at 0 because shuffling removes any real link between chip and time. The solid red line (our class) is well inside the bulk of the shuffles and not out in a tail, so chance makes differences this big all the time. The p-value puts a number on that.</p>
 <p><strong>Answer:</strong> Chocolate took 6 seconds longer on average in our class. If chip type made no difference, a gap at least this big (either way) would show up in about 46% of random assignments. Since 0.46 &gt; 0.05, we <strong>fail to reject</strong> <span class="math inline">\(H_0\)</span>: we don’t have convincing evidence that the chips melt at different speeds.</p>
 <p>!! “Fail to reject” is <strong>not</strong> “the chips melt the same.” With 13 people per group and times from 53 to 131 seconds, a small real difference could easily go undetected (low power, below).</p>
 </section>

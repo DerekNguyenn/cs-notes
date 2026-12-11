@@ -187,6 +187,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">Course home</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bdata200/examples-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Topic &amp; Example Guide</span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
@@ -368,6 +374,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#unusual-values" id="toc-unusual-values" class="nav-link" data-scroll-target="#unusual-values">Unusual Values</a></li>
   <li><a href="#covariation" id="toc-covariation" class="nav-link" data-scroll-target="#covariation">Covariation</a></li>
   <li><a href="#patterns-and-models" id="toc-patterns-and-models" class="nav-link" data-scroll-target="#patterns-and-models">Patterns and Models</a></li>
+  <li><a href="#worked-example-exploring-ship-speeds" id="toc-worked-example-exploring-ship-speeds" class="nav-link" data-scroll-target="#worked-example-exploring-ship-speeds">Worked Example: Exploring Ship Speeds</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -573,6 +580,95 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="patterns-and-models" class="level2">
 <h2 class="anchored" data-anchor-id="patterns-and-models">Patterns and Models</h2>
 <p>Adding a trend line helps judge <strong>form</strong>. See <a href="../bdata200/plots.html#trend-lines">Trend Lines</a> for a straight line vs.&nbsp;a LOESS curve on this same plot. If the two disagree, a single straight line hides a real pattern.</p>
+</section>
+<section id="worked-example-exploring-ship-speeds" class="level2">
+<h2 class="anchored" data-anchor-id="worked-example-exploring-ship-speeds">Worked Example: Exploring Ship Speeds</h2>
+<p><em>Data from my Data Story (<a href="https://github.com/DerekNguyenn/whale-vsr-data-story">project repo</a>), which asks if large ships slow down for whales in the Santa Barbara Channel</em></p>
+<p>Ships are asked, but not required, to go 10 knots or slower during whale season. Each row of <code>ship-trips.csv</code> is one large ship on one day: its average speed in knots, its length in meters, and how many times its position was recorded. The August days are in season and the March days are off season.</p>
+<p><strong>Question:</strong> Before testing anything, what do the speeds look like, and is there anything in the data I should worry about?</p>
+<p><strong>What the code does and why:</strong> I work through the five EDA questions from the top of this page on a new dataset: summary numbers, a plot of the distribution, then outliers and odd rows. EDA comes first because it tells me which summary to trust (mean or median) and catches problems that a test would hide.</p>
+<p><strong>Pseudocode:</strong> center and spread by season → histogram by season → list the outliers → check rows with very little data → see if the pattern survives without them</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>trips <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/ship-trips.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co"># typical values and variation, one row per season</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>trips <span class="sc">|&gt;</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(season) <span class="sc">|&gt;</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">n_trips =</span> <span class="fu">n</span>(),</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_speed =</span> <span class="fu">mean</span>(avg_speed),</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">median_speed =</span> <span class="fu">median</span>(avg_speed),</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">iqr_speed =</span> <span class="fu">IQR</span>(avg_speed),</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">pct_slow =</span> <span class="fu">mean</span>(avg_speed <span class="sc">&lt;=</span> <span class="dv">10</span>) <span class="sc">*</span> <span class="dv">100</span>  <span class="co"># share at or under 10 knots</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 6
+  season     n_trips mean_speed median_speed iqr_speed pct_slow
+  &lt;chr&gt;        &lt;int&gt;      &lt;dbl&gt;        &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;
+1 In season      163       10.7         9.69      2.21     63.8
+2 Off season     138       13.0        12.7       4.70     17.4</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># shape: one panel per season, stacked so the x-axes line up</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(trips, <span class="fu">aes</span>(<span class="at">x =</span> avg_speed)) <span class="sc">+</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="fl">0.5</span>, <span class="at">boundary =</span> <span class="dv">10</span>, <span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">10</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span> <span class="co"># the requested speed</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> season, <span class="at">ncol =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Average speed (knots)"</span>, <span class="at">y =</span> <span class="st">"Number of trips"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="eda_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># unusual values: 1.5 x IQR rule, done separately within each season</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>trips <span class="sc">|&gt;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(season) <span class="sc">|&gt;</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">upper_limit =</span> <span class="fu">quantile</span>(avg_speed, <span class="fl">0.75</span>) <span class="sc">+</span> <span class="fl">1.5</span> <span class="sc">*</span> <span class="fu">IQR</span>(avg_speed)) <span class="sc">|&gt;</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(avg_speed <span class="sc">&gt;</span> upper_limit) <span class="sc">|&gt;</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(season, year)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 3
+  season     year     n
+  &lt;chr&gt;     &lt;dbl&gt; &lt;int&gt;
+1 In season  2019    11
+2 In season  2022     1</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># odd rows: trips built from only a few recorded positions</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>trips <span class="sc">|&gt;</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(positions <span class="sc">&lt;</span> <span class="dv">10</span>) <span class="sc">|&gt;</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">nrow</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 15</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># does the pattern hold without them?</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>trips <span class="sc">|&gt;</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(positions <span class="sc">&gt;=</span> <span class="dv">10</span>) <span class="sc">|&gt;</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(season) <span class="sc">|&gt;</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">n_trips =</span> <span class="fu">n</span>(), <span class="at">pct_slow =</span> <span class="fu">mean</span>(avg_speed <span class="sc">&lt;=</span> <span class="dv">10</span>) <span class="sc">*</span> <span class="dv">100</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 3
+  season     n_trips pct_slow
+  &lt;chr&gt;        &lt;int&gt;    &lt;dbl&gt;
+1 In season      158     63.3
+2 Off season     128     18.0</code></pre>
+</div>
+</div>
+<p><strong>Reading the output:</strong></p>
+<ul>
+<li><strong>Center:</strong> the in-season median is 9.7 knots, just under the request. Off season it’s 12.7.</li>
+<li><strong>Shape:</strong> in season, trips pile up right around the dashed line with a long tail to the right. That tail pulls the mean (10.7) above the median, so I use the median. Off season, speeds are spread from about 9 to 19 with no single peak.</li>
+<li><strong>Outliers:</strong> all 12 are fast in-season trips, and 11 of them are from 2019. They aren’t errors. They’re ships that didn’t slow down, and they’re a clue that 2019 was different from the later years.</li>
+<li><strong>Odd rows:</strong> 15 trips have fewer than 10 positions, when a typical trip has over 100. A “trip” is one ship on one calendar day, so a crossing that runs past midnight gets split into two trips. In the original position data, all 15 touch midnight. Without those 15, the shares barely move (64% to 63% in season, 17% to 18% off season).</li>
+</ul>
+<p><strong>Answer:</strong> Ships are slower in season, and many of them go almost exactly the requested speed. The median is the right summary, the years should be compared separately, and the very short trips don’t change the pattern. EDA can’t tell me if the gap is bigger than chance would produce. That takes a <a href="../bdata200/hypothesis-testing.html">hypothesis test</a>.</p>
 
 
 </section>

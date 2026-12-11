@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../bdata200/workflow.html" rel="next">
+<link href="../bdata200/examples-guide.html" rel="next">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -149,6 +149,12 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="../bdata200/index.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">Course home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bdata200/examples-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Topic &amp; Example Guide</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -348,16 +354,16 @@ ul.task-list li input[type="checkbox"] {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Notice for Dr.&nbsp;Lisinker - Nov.&nbsp;25, 2026
+<span class="screen-reader-only">Tip</span>Notice for Dr.&nbsp;Lisinker - Dec.&nbsp;11, 2026
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <ul>
 <li><strong>Backup PDF:</strong> <a href="bdata200-notes.pdf">Download the full course notes</a>.</li>
 <li><strong>Feedback addressed:</strong> <a href="../bdata200/feedback-log.html">Feedback Log</a> lists each Notes #1 comment and where it was fixed</li>
-<li><strong>What’s new since Notes #2:</strong> see the list at the bottom of this page!</li>
+<li><strong>Notes #5 (final):</strong> the <a href="../bdata200/examples-guide.html">Topic &amp; Example Guide</a> lists where each required topic and all 14 worked examples are</li>
 <li>Reflection can be found under <a href="../bdata200/reflection.html">Reflection &amp; To-do</a></li>
-<li><strong>Notes #3 checklist:</strong> where each requirement is met, plus <a href="#useful-resources">useful resources</a>, is at the bottom of this page</li>
+<li><strong>What’s new since Notes #3:</strong> see <a href="#whats-new-in-notes-5">below</a>, along with <a href="#useful-resources">useful resources</a></li>
 </ul>
 </div>
 </div>
@@ -373,26 +379,30 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
+<td style="text-align: left;">Start here</td>
+<td style="text-align: left;"><a href="../bdata200/examples-guide.html">Topic &amp; Example Guide</a></td>
+</tr>
+<tr class="even">
 <td style="text-align: left;">R Workflow</td>
 <td style="text-align: left;"><a href="../bdata200/workflow.html">Workflow &amp; Reminders</a> · <a href="../bdata200/basics.html">Data Basics</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Wrangling</td>
 <td style="text-align: left;"><a href="../bdata200/rows-columns.html">Rows &amp; Columns</a> · <a href="../bdata200/groups.html">Groups &amp; Summaries</a> · <a href="../bdata200/tidying.html">Tidying</a> · <a href="../bdata200/joins.html">Joins</a> · <a href="../bdata200/web-scraping.html">Web Scraping</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Visualizing &amp; Modeling</td>
 <td style="text-align: left;"><a href="../bdata200/plots.html">Plots</a> · <a href="../bdata200/eda.html">Exploratory Data Analysis</a> · <a href="../bdata200/models.html">Choosing Plots &amp; Models</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Data in Context</td>
 <td style="text-align: left;"><a href="../bdata200/study-design.html">Study Design &amp; Data Ethics</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Inference &amp; Prediction</td>
 <td style="text-align: left;"><a href="../bdata200/hypothesis-testing.html">Hypothesis Testing &amp; Simulation</a> · <a href="../bdata200/classification.html">Classification with k-NN</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Wrap-up</td>
 <td style="text-align: left;"><a href="../bdata200/pitfalls.html">Common Pitfalls</a> · <a href="../bdata200/reflection.html">Reflection &amp; To-do</a> · <a href="../bdata200/feedback-log.html">Feedback Log</a></td>
 </tr>
@@ -403,9 +413,18 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="conventions">Conventions</h2>
 <ul>
 <li><code>!!</code> marks something I got wrong at least once or want to remember.</li>
-<li>Worked examples follow the same pattern: <strong>Question</strong> → <strong>Pseudocode</strong> → code → <strong>Answer</strong>.</li>
+<li>Worked examples follow the same pattern: <strong>Question</strong> → <strong>What the code does and why</strong> → <strong>Pseudocode</strong> → code → <strong>Reading the output</strong> → <strong>Answer</strong>.</li>
 <li>Every code chunk uses the native pipe <code>|&gt;</code> and <code>&lt;-</code> for assignment (see <a href="../bdata200/workflow.html#assignment-operators">Assignment Operators</a>).</li>
 <li>Packages: <code>tidyverse</code> (dplyr, ggplot2, tidyr, readr, stringr, lubridate) and <code>nycflights13</code> (the <code>flights</code> data). <code>mpg</code> comes with ggplot2. Newer chapters also use <code>infer</code>, <code>rvest</code>, <code>janitor</code> and <code>knitr</code>.</li>
+</ul>
+</section>
+<section id="whats-new-in-notes-5" class="level2">
+<h2 class="anchored" data-anchor-id="whats-new-in-notes-5">What’s new in Notes #5</h2>
+<ul>
+<li>New page: <a href="../bdata200/examples-guide.html">Topic &amp; Example Guide</a></li>
+<li>Five new worked examples: <a href="../bdata200/basics.html#worked-example-importing-and-inspecting-the-titanic-data">importing</a>, <a href="../bdata200/groups.html#all-five-data-moves">all five data moves</a>, <a href="../bdata200/joins.html#flights-in-the-rain">joining</a>, <a href="../bdata200/eda.html#worked-example-exploring-ship-speeds">EDA</a> and <a href="../bdata200/plots.html#worked-example-from-a-first-draft-to-a-finished-plot">visualization</a></li>
+<li>Every older worked example now says why I’d use the code and how to read the output</li>
+<li>New sections: <a href="../bdata200/plots.html#grammar-of-graphics">Grammar of Graphics</a> (Day 16), <a href="../bdata200/study-design.html#research-questions">Data and Research Questions</a>, <a href="../bdata200/workflow.html#reproducible-workflow">Reproducible Workflow</a>, <a href="../bdata200/classification.html#machine-learning">Where This Fits in Machine Learning</a></li>
 </ul>
 </section>
 <section id="whats-new-in-notes-3" class="level2">
@@ -448,7 +467,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Reflection</td>
-<td style="text-align: left;"><a href="../bdata200/reflection.html#notes-3-reflection">Notes #3 Reflection</a></td>
+<td style="text-align: left;"><a href="../bdata200/reflection.html#notes-3-reflection-archived">Notes #3 Reflection</a></td>
 </tr>
 </tbody>
 </table>
@@ -911,8 +930,8 @@ ul.task-list li input[type="checkbox"] {
   <div class="nav-page nav-page-previous">
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../bdata200/workflow.html" class="pagination-link" aria-label="Workflow &amp; Reminders">
-        <span class="nav-page-text">Workflow &amp; Reminders</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../bdata200/examples-guide.html" class="pagination-link" aria-label="Topic &amp; Example Guide">
+        <span class="nav-page-text">Topic &amp; Example Guide</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

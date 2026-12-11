@@ -72,7 +72,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../bdata200/basics.html" rel="next">
-<link href="../bdata200/index.html" rel="prev">
+<link href="../bdata200/examples-guide.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -185,6 +185,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="../bdata200/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Course home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bdata200/examples-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Topic &amp; Example Guide</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -363,6 +369,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#packages" id="toc-packages" class="nav-link" data-scroll-target="#packages">Packages</a></li>
   <li><a href="#project-setup" id="toc-project-setup" class="nav-link" data-scroll-target="#project-setup">Project Setup</a></li>
+  <li><a href="#finding-my-way-around-rstudio" id="toc-finding-my-way-around-rstudio" class="nav-link" data-scroll-target="#finding-my-way-around-rstudio">Finding My Way Around RStudio</a></li>
+  <li><a href="#reproducible-workflow" id="toc-reproducible-workflow" class="nav-link" data-scroll-target="#reproducible-workflow">Reproducible Workflow and File Organization</a></li>
   <li><a href="#keyboard-shortcuts" id="toc-keyboard-shortcuts" class="nav-link" data-scroll-target="#keyboard-shortcuts">Keyboard Shortcuts</a></li>
   <li><a href="#chunk-options" id="toc-chunk-options" class="nav-link" data-scroll-target="#chunk-options">Chunk Options</a></li>
   <li><a href="#assignment-operators" id="toc-assignment-operators" class="nav-link" data-scroll-target="#assignment-operators">Assignment Operators: <code>&lt;-</code> versus <code>=</code></a></li>
@@ -403,6 +411,109 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Meet the data (<code>glimpse()</code>, <code>head()</code>, check for <code>NA</code>s) before wrangling or plotting</li>
 </ol>
 <p>Keep one purpose per chunk. Loading packages and importing data are separate chunks.</p>
+</section>
+<section id="finding-my-way-around-rstudio" class="level2">
+<h2 class="anchored" data-anchor-id="finding-my-way-around-rstudio">Finding My Way Around RStudio</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 75%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Pane</th>
+<th style="text-align: left;">What it’s for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Source</strong> (top left)</td>
+<td style="text-align: left;">The <code>.qmd</code> I’m writing. Anything worth keeping goes here.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Console</strong> (bottom left)</td>
+<td style="text-align: left;">One-off commands like <code>install.packages()</code> or <code>?mpg</code>. Nothing typed here is saved in the document.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Environment</strong> (top right)</td>
+<td style="text-align: left;">Every object I’ve made. A good place to check that a dataset loaded with the row count I expected.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Files / Plots / Help</strong> (bottom right)</td>
+<td style="text-align: left;">The project folder, plot previews and help pages</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="reproducible-workflow" class="level2">
+<h2 class="anchored" data-anchor-id="reproducible-workflow">Reproducible Workflow and File Organization</h2>
+<p>An analysis is <strong>reproducible</strong> if someone else, or me in three months, can start from the same raw data, run the code, and get the same results.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Habit</th>
+<th style="text-align: left;">Why</th>
+<th style="text-align: left;">Example from my projects</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">One folder and one <code>.Rproj</code> per project</td>
+<td style="text-align: left;">Files are easy to find, and R starts in the right folder</td>
+<td style="text-align: left;"><code>200 Day 16/</code>, <code>200_HW2/</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Relative file paths</td>
+<td style="text-align: left;"><code>"data/titanic.csv"</code> works on any computer. <code>"/Users/derekn/..."</code> only works on mine.</td>
+<td style="text-align: left;"><code>read_csv("data/titanic.csv")</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Never edit the raw data</td>
+<td style="text-align: left;">There’s always a clean copy to go back to</td>
+<td style="text-align: left;">A <code>raw/</code> folder that scripts only read from</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Do the cleaning in code</td>
+<td style="text-align: left;">Every change is written down and can be rerun</td>
+<td style="text-align: left;"><code>build_channel_csv.R</code> in my Data Story</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>set.seed()</code> before anything random</td>
+<td style="text-align: left;">Same shuffle or split on every render</td>
+<td style="text-align: left;"><code>set.seed(200)</code> in <a href="../bdata200/hypothesis-testing.html">Hypothesis Testing</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Compute numbers in the text</td>
+<td style="text-align: left;">Results can’t go out of date</td>
+<td style="text-align: left;">Inline R code (<a href="../bdata200/basics.html#storing-values-in-variables">Data Basics</a>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Render often</td>
+<td style="text-align: left;">Rendering starts from an empty session, so it catches code that only works because of something left in my Environment</td>
+<td style="text-align: left;">Cmd + Shift + K</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Track changes with Git</td>
+<td style="text-align: left;">I can see what changed and undo it</td>
+<td style="text-align: left;">This site and my Data Story are both on GitHub</td>
+</tr>
+</tbody>
+</table>
+<p>How I organized my Data Story:</p>
+<pre class="text"><code>200_DataStory/
+    raw/                          daily AIS files, never edited (19 GB)
+    whale-vsr-data-story/
+        build_channel_csv.R       step 1: raw files -&gt; one small csv
+        ais_sb_channel_&lt;date&gt;.csv output of step 1
+        permutation_test.R        step 2: the hypothesis test
+        index.qmd                 step 3: the story, reads the small csv
+        images/</code></pre>
+<ul>
+<li>The raw files are far too big to load on every render or to put on GitHub, so step 1 runs once and saves a small file for everything else to use</li>
+<li>The date in the file name shows which version of the data a result came from</li>
+<li>!! Restart R (Session → Restart R) and render before submitting. If it only runs with my leftover objects, it isn’t reproducible.</li>
+<li>More: <a href="https://r4ds.hadley.nz/workflow-scripts.html">R4DS Ch. 6: Scripts and projects</a></li>
+</ul>
 </section>
 <section id="keyboard-shortcuts" class="level2">
 <h2 class="anchored" data-anchor-id="keyboard-shortcuts">Keyboard Shortcuts</h2>
@@ -541,11 +652,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><code>=</code> also works for assignment and some people (including my instructor) use it because it’s quicker. Pick one and be consistent.</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># assignment: store the result</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>jan_flights <span class="ot">&lt;-</span> flights <span class="sc">|&gt;</span> <span class="fu">filter</span>(month <span class="sc">==</span> <span class="dv">1</span>)</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># = names an argument; == checks equality</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>jan_flights <span class="sc">|&gt;</span> <span class="fu">summarize</span>(<span class="at">avg_delay =</span> <span class="fu">mean</span>(dep_delay, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># assignment: store the result</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>jan_flights <span class="ot">&lt;-</span> flights <span class="sc">|&gt;</span> <span class="fu">filter</span>(month <span class="sc">==</span> <span class="dv">1</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># = names an argument; == checks equality</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>jan_flights <span class="sc">|&gt;</span> <span class="fu">summarize</span>(<span class="at">avg_delay =</span> <span class="fu">mean</span>(dep_delay, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 1
   avg_delay
@@ -969,8 +1080,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../bdata200/index.html" class="pagination-link" aria-label="Course home">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Course home</span>
+      <a href="../bdata200/examples-guide.html" class="pagination-link" aria-label="Topic &amp; Example Guide">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Topic &amp; Example Guide</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

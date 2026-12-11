@@ -187,6 +187,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">Course home</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bdata200/examples-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Topic &amp; Example Guide</span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
@@ -363,7 +369,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#quick-reference-row-operations" id="toc-quick-reference-row-operations" class="nav-link" data-scroll-target="#quick-reference-row-operations">Quick Reference: Row Operations</a></li>
   <li><a href="#quick-reference-column-operations" id="toc-quick-reference-column-operations" class="nav-link" data-scroll-target="#quick-reference-column-operations">Quick Reference: Column Operations</a></li>
-  <li><a href="#worked-example-point-values-for-a-deck-of-cards-mutate" id="toc-worked-example-point-values-for-a-deck-of-cards-mutate" class="nav-link" data-scroll-target="#worked-example-point-values-for-a-deck-of-cards-mutate">Worked Example: Point Values for a Deck of Cards (<code>mutate()</code>)</a></li>
+  <li><a href="#deck-of-cards" id="toc-deck-of-cards" class="nav-link" data-scroll-target="#deck-of-cards">Worked Example: Point Values for a Deck of Cards (<code>mutate()</code>)</a></li>
   <li><a href="#worked-example-flights-to-seattle-with-the-longest-delays" id="toc-worked-example-flights-to-seattle-with-the-longest-delays" class="nav-link" data-scroll-target="#worked-example-flights-to-seattle-with-the-longest-delays">Worked Example: Flights to Seattle with the Longest Delays</a></li>
   </ul></li>
   </ul>
@@ -533,8 +539,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="worked-example-point-values-for-a-deck-of-cards-mutate" class="level2">
-<h2 class="anchored" data-anchor-id="worked-example-point-values-for-a-deck-of-cards-mutate">Worked Example: Point Values for a Deck of Cards (<code>mutate()</code>)</h2>
+<section id="deck-of-cards" class="level2">
+<h2 class="anchored" data-anchor-id="deck-of-cards">Worked Example: Point Values for a Deck of Cards (<code>mutate()</code>)</h2>
 <p><em>From the 10/12 in-class activity</em></p>
 <p><strong>Question:</strong> In a standard 52-card deck, give every card a point value:</p>
 <ul>
@@ -542,6 +548,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>2 through 10 are worth their rank</li>
 <li>Face cards Jack, Queen and King are worth 10</li>
 </ul>
+<p><strong>What the code does and why:</strong> <code>mutate()</code> adds a column, and <code>if_else()</code> picks its value with a yes/no rule. I use this when a new variable depends on a condition and typing 52 values by hand would be slow and easy to get wrong.</p>
 <p><strong>Pseudocode:</strong></p>
 <ol type="1">
 <li>Read in the deck</li>
@@ -550,26 +557,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><code>Rank</code> is text (<code>"Ace"</code>, <code>"King"</code>), so convert <code>point_value</code> to a number at the end</li>
 </ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>deck <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/card_deck.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Rows: 52 Columns: 4
-── Column specification ────────────────────────────────────────────────────────
-Delimiter: ","
-chr (3): Suit, Rank, Face
-dbl (1): Card
-
-ℹ Use `spec()` to retrieve the full column specification for this data.
-ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>deck_points <span class="ot">&lt;-</span> deck <span class="sc">|&gt;</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_value =</span> <span class="fu">if_else</span>(Rank <span class="sc">==</span> <span class="st">"Ace"</span>, <span class="st">"1"</span>, Rank),</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_value =</span> <span class="fu">if_else</span>(Face <span class="sc">==</span> <span class="st">"Yes"</span>, <span class="st">"10"</span>, point_value),</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_value =</span> <span class="fu">as.numeric</span>(point_value),</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">.after =</span> Rank</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>deck_points <span class="sc">|&gt;</span> <span class="fu">slice</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">10</span>, <span class="dv">13</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>deck <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/card_deck.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>deck_points <span class="ot">&lt;-</span> deck <span class="sc">|&gt;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Ace -&gt; "1"; every other card keeps its rank (still text, so "1" is quoted)</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_value =</span> <span class="fu">if_else</span>(Rank <span class="sc">==</span> <span class="st">"Ace"</span>, <span class="st">"1"</span>, Rank),</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Jack, Queen, King -&gt; "10"; everything else keeps the value from above</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_value =</span> <span class="fu">if_else</span>(Face <span class="sc">==</span> <span class="st">"Yes"</span>, <span class="st">"10"</span>, point_value),</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="co"># all values are now clean digits, so the text can become a number</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_value =</span> <span class="fu">as.numeric</span>(point_value),</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">.after =</span> Rank</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># spot-check one card for each rule</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>deck_points <span class="sc">|&gt;</span> <span class="fu">slice</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">10</span>, <span class="dv">13</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3 × 5
    Card Suit  Rank  point_value Face 
@@ -579,12 +581,13 @@ dbl (1): Card
 3    13 Clubs King           10 Yes  </code></pre>
 </div>
 </div>
+<p><strong>Reading the output:</strong> There’s one row for each kind of card. The Ace became 1, the 10 kept its rank, and the King became 10, so all three rules worked. The <code>&lt;dbl&gt;</code> under <code>point_value</code> confirms it’s a number, so I can average it.</p>
 <p>!! In Notes #1 this chunk started with <code>filter(Face == "No")</code>, which removed the face cards before the <code>Face == "Yes"</code> line could ever run. Filter <em>after</em> assigning values if you only want some cards:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Average point value of the non-face cards</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>deck_points <span class="sc">|&gt;</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Face <span class="sc">==</span> <span class="st">"No"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">avg_value =</span> <span class="fu">mean</span>(point_value))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Average point value of the non-face cards</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>deck_points <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Face <span class="sc">==</span> <span class="st">"No"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">avg_value =</span> <span class="fu">mean</span>(point_value))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 1
   avg_value
@@ -597,12 +600,13 @@ dbl (1): Card
 <section id="worked-example-flights-to-seattle-with-the-longest-delays" class="level2">
 <h2 class="anchored" data-anchor-id="worked-example-flights-to-seattle-with-the-longest-delays">Worked Example: Flights to Seattle with the Longest Delays</h2>
 <p><strong>Question:</strong> Which flights from NYC to Seattle (SEA) arrived the latest?</p>
+<p><strong>What the code does and why:</strong> <code>filter()</code>, <code>arrange()</code> and <code>select()</code> together answer “show me the most extreme cases.” I use this to look at real rows behind a summary, and to spot values that seem impossible.</p>
 <p><strong>Pseudocode:</strong> keep Seattle flights → sort by arrival delay, biggest first → show only the columns that identify the flight.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>flights <span class="sc">|&gt;</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(dest <span class="sc">==</span> <span class="st">"SEA"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(arr_delay)) <span class="sc">|&gt;</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(month, day, carrier, origin, dest, arr_delay)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>flights <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(dest <span class="sc">==</span> <span class="st">"SEA"</span>) <span class="sc">|&gt;</span>       <span class="co"># only flights that landed in Seattle</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(arr_delay)) <span class="sc">|&gt;</span>    <span class="co"># latest arrival first</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(month, day, carrier, origin, dest, arr_delay) <span class="co"># columns that ID a flight</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3,923 × 6
    month   day carrier origin dest  arr_delay
@@ -620,6 +624,7 @@ dbl (1): Card
 # ℹ 3,913 more rows</code></pre>
 </div>
 </div>
+<p><strong>Reading the output:</strong> Each row is one flight, and <code>arr_delay</code> is in minutes, so the top row is the latest arrival. The tibble header gives the number of Seattle flights. These are the worst cases, so they say nothing about a typical flight.</p>
 <p><strong>Answer:</strong> Out of 3,923 flights to Seattle, the latest was a Delta flight from JFK on June 24, which arrived 444 minutes (7.4 hours) late.</p>
 
 

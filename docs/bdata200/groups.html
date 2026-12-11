@@ -187,6 +187,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">Course home</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../bdata200/examples-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Topic &amp; Example Guide</span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
@@ -364,6 +370,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#quick-reference" id="toc-quick-reference" class="nav-link" data-scroll-target="#quick-reference">Quick Reference</a></li>
   <li><a href="#counting-count-versus-tally-versus-n" id="toc-counting-count-versus-tally-versus-n" class="nav-link" data-scroll-target="#counting-count-versus-tally-versus-n">Counting: <code>count()</code> versus <code>tally()</code> versus <code>n()</code></a></li>
   <li><a href="#worked-example-most-delayed-departures-by-nyc-airport" id="toc-worked-example-most-delayed-departures-by-nyc-airport" class="nav-link" data-scroll-target="#worked-example-most-delayed-departures-by-nyc-airport">Worked Example: Most Delayed Departures by NYC Airport</a></li>
+  <li><a href="#all-five-data-moves" id="toc-all-five-data-moves" class="nav-link" data-scroll-target="#all-five-data-moves">Worked Example: Who Survived the Titanic? (All Five Data Moves)</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -531,15 +538,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="worked-example-most-delayed-departures-by-nyc-airport" class="level2">
 <h2 class="anchored" data-anchor-id="worked-example-most-delayed-departures-by-nyc-airport">Worked Example: Most Delayed Departures by NYC Airport</h2>
 <p><strong>Question:</strong> Which NYC airport has the longest average departure delay?</p>
+<p><strong>What the code does and why:</strong> <code>group_by()</code> + <code>summarize()</code> turns 336,776 rows into one row per airport. I use this pair whenever a question says “which group” or “for each.”</p>
 <p><strong>Pseudocode:</strong> group flights by origin airport → average the departure delay in each group (skip <code>NA</code>s for cancelled flights) → count flights per group for context → sort, biggest first.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>flights <span class="sc">|&gt;</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(origin) <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(origin) <span class="sc">|&gt;</span>                               <span class="co"># one group per airport</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">avg_dep_delay =</span> <span class="fu">mean</span>(dep_delay, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">n_flights =</span> <span class="fu">n</span>()</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">avg_dep_delay =</span> <span class="fu">mean</span>(dep_delay, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),  <span class="co"># skip cancelled flights</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">n_flights =</span> <span class="fu">n</span>()                                 <span class="co"># group size, for context</span></span>
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(avg_dep_delay))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(avg_dep_delay))                      <span class="co"># longest delay first</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3 × 3
   origin avg_dep_delay n_flights
@@ -549,7 +557,48 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 3 LGA             10.3    104662</code></pre>
 </div>
 </div>
+<p><strong>Reading the output:</strong> Each row is now an airport, not a flight. <code>avg_dep_delay</code> is in minutes. <code>n_flights</code> shows that every average rests on more than 100,000 flights, so none of them comes from a handful of unusual days.</p>
 <p><strong>Answer:</strong> Newark (EWR) has the longest average departure delay at 15.1 minutes, followed by JFK (12.1) and LaGuardia (10.3).</p>
+</section>
+<section id="all-five-data-moves" class="level2">
+<h2 class="anchored" data-anchor-id="all-five-data-moves">Worked Example: Who Survived the Titanic? (All Five Data Moves)</h2>
+<p><em>Data from the 10/12 in-class activity (Day 4)</em></p>
+<p><strong>Question:</strong> Among adults, how did survival differ by ticket class and sex?</p>
+<p><strong>What the code does and why:</strong> This is one pipeline with all five main dplyr verbs. <code>select()</code> keeps the columns I need, <code>filter()</code> keeps the rows I need, <code>mutate()</code> makes a column I can average, and <code>group_by()</code> + <code>summarize()</code> collapse the passengers into one row per group. Most of my analysis code has this shape, so it’s a good template to copy from.</p>
+<p><strong>Pseudocode:</strong> keep 4 columns → keep ages 18+ → make a <code>TRUE</code>/<code>FALSE</code> survived column → group by class and sex → count passengers and find the percent who survived → sort</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>titanic <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/titanic.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>titanic <span class="sc">|&gt;</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(survival, sex, class, age) <span class="sc">|&gt;</span>           <span class="co"># only the columns I need</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(age <span class="sc">&gt;=</span> <span class="dv">18</span>) <span class="sc">|&gt;</span>                           <span class="co"># adults (also drops NA ages)</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">survived =</span> survival <span class="sc">==</span> <span class="st">"Survived"</span>) <span class="sc">|&gt;</span>   <span class="co"># TRUE / FALSE</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(class, sex) <span class="sc">|&gt;</span>                        <span class="co"># 3 classes x 2 sexes = 6 groups</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">passengers =</span> <span class="fu">n</span>(),</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">survivors =</span> <span class="fu">sum</span>(survived),                   <span class="co"># TRUE counts as 1</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">pct_survived =</span> <span class="fu">mean</span>(survived) <span class="sc">*</span> <span class="dv">100</span>,         <span class="co"># mean of TRUE/FALSE = share TRUE</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span>                             <span class="co"># remove the grouping when done</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(pct_survived))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 5
+  class  sex    passengers survivors pct_survived
+  &lt;chr&gt;  &lt;chr&gt;       &lt;int&gt;     &lt;int&gt;        &lt;dbl&gt;
+1 First  Female        125       121        96.8 
+2 Second Female         85        74        87.1 
+3 Third  Female        106        47        44.3 
+4 First  Male          144        47        32.6 
+5 Third  Male          289        45        15.6 
+6 Second Male          143        12         8.39</code></pre>
+</div>
+</div>
+<p><strong>Reading the output:</strong> Each row is one class-and-sex group. Read <code>pct_survived</code> next to <code>passengers</code>: third-class men and first-class men had almost the same number of survivors (45 and 47), but there were twice as many third-class men, so their rate was half as high.</p>
+<p><strong>Answer:</strong> Sex mattered most, then class. Women survived at a higher rate than men in every class, from 97% of first-class women down to 44% of third-class women. Even that lowest rate for women beats the highest rate for men (33%, first class). Second-class men did worst, at 8%.</p>
+<ul>
+<li>!! <code>filter(age &gt;= 18)</code> silently drops the 263 passengers with a missing age, because <code>NA &gt;= 18</code> is <code>NA</code> and not <code>TRUE</code>. These are results for adults <strong>with a recorded age</strong>.</li>
+<li>These are observational data, so they describe who survived. They don’t show why.</li>
+</ul>
 
 
 </section>
