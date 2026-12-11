@@ -219,6 +219,17 @@ flights_rain |>
   )
 ```
 
+**Reading the output:**
+
+- The key check returns 0 rows and the count is 336,776 before and after, so the join didn't duplicate or drop any flights.
+- 1,556 flights have no weather record. That's under 0.5% of flights, so leaving them out shouldn't change much.
+- The mean is far above the median in both rows. Most flights leave close to on time and a few leave hours late, so the median describes a typical flight better.
+
+**Answer:** Yes. The typical flight left 2 minutes **early** when it was dry and 5 minutes late in the rain, and the average delay was almost 20 minutes longer (30.9 vs. 11.4). Rainy hours also had about four times the cancellation rate (8.3% vs. 2.0%).
+
+- !! Cancelled flights have no delay, so they aren't in either delay column. The delays alone make rain look less disruptive than it was.
+- `precip` is rain measured at the airport during that hour. Rain often comes with wind and low visibility, so I can't say the rain alone caused the delays.
+
 ## Set Operations (compare whole rows)
 
 Set operations need tables with the **same columns** and compare entire rows, not a chosen key.
