@@ -45,7 +45,7 @@ library(nycflights13)
 | Pick columns by type                          | `where()`                                  | `select(where(is.character))`                          |
 | Rename a column                               | `rename()`                                 | `rename(tail = tailnum)` (new name first)              |
 
-## Worked Example: Point Values for a Deck of Cards (`mutate()`)
+## Worked Example: Point Values for a Deck of Cards (`mutate()`) {#deck-of-cards}
 
 *From the 10/12 in-class activity*
 
@@ -63,16 +63,20 @@ library(nycflights13)
 4. `Rank` is text (`"Ace"`, `"King"`), so convert `point_value` to a number at the end
 
 ```{r}
-deck <- read_csv("data/card_deck.csv")
+deck <- read_csv("data/card_deck.csv", show_col_types = FALSE)
 
 deck_points <- deck |>
   mutate(
+    # Ace -> "1"; every other card keeps its rank (still text, so "1" is quoted)
     point_value = if_else(Rank == "Ace", "1", Rank),
+    # Jack, Queen, King -> "10"; everything else keeps the value from above
     point_value = if_else(Face == "Yes", "10", point_value),
+    # all values are now clean digits, so the text can become a number
     point_value = as.numeric(point_value),
     .after = Rank
   )
 
+# spot-check one card for each rule
 deck_points |> slice(c(1, 10, 13))
 ```
 
