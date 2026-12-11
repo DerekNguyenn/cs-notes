@@ -4,6 +4,24 @@ pagetitle: "Reflection & To-do"
 
 # Reflection & To-do {#sec-reflection}
 
+## Notes #5 Reflection
+
+1.  **How has your understanding of what it means to work with data changed throughout this course? What do you now consider when approaching a dataset that you might not have considered before?**
+
+    TODO: answer
+
+2.  **Which data skill or technique from this course do you think will be most useful to you in the future? Explain why and describe a situation in which you might use it.**
+
+    TODO: answer
+
+3.  **What is something about working with data that you find challenging or that you would like to learn more about? What steps would you take to address that challenge?**
+
+    TODO: answer
+
+4.  **Think about a data visualization, analysis, or conclusion you encountered this quarter. What is one thing you would now look at more critically than you would have at the beginning of the course?**
+
+    TODO: answer
+
 ## Notes #3 Reflection
 
 1.  **What has been the most challenging non-coding concept or topic thus far? Do you have any lingering questions?**
