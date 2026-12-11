@@ -23,6 +23,9 @@ library(tidyverse)
 | **Supervised**: regression | Cases with known **numbers** | A number | Predicting exam scores with `lm()` ([Models](models.qmd)) |
 | **Unsupervised** | Cases with **no** known answer | Groups the computer finds itself | Not covered in these notes |
 
+- **Features** are the variables used to predict (seeds, loudness). The **label** is the answer being predicted (fruit type, album).
+- Inference asks "is this pattern real, or just chance?" Machine learning asks "how well can I predict a case I haven't seen?" That's why it's judged by accuracy on **new** data and not by a p-value.
+- !! A model only knows its examples. This one can only ever answer *1989*, *folklore* or *Midnights*, even for a song that belongs on none of them.
 
 ## The k-NN Algorithm
 
