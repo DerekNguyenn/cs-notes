@@ -130,3 +130,13 @@ trips |>
     pct_slow = mean(avg_speed <= 10) * 100  # share at or under 10 knots
   )
 ```
+
+```{r}
+#| fig-height: 4
+# shape: one panel per season, stacked so the x-axes line up
+ggplot(trips, aes(x = avg_speed)) +
+  geom_histogram(binwidth = 0.5, boundary = 10, color = "white") +
+  geom_vline(xintercept = 10, linetype = "dashed") + # the requested speed
+  facet_wrap(~ season, ncol = 1) +
+  labs(x = "Average speed (knots)", y = "Number of trips")
+```
