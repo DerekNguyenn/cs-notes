@@ -59,7 +59,7 @@ Running notes for B DATA 200 at the University of Washington Bothell, Autumn 202
 | Non-coding topics | [Reading a p-value](hypothesis-testing.qmd#reading-a-p-value), [Type I/II errors and power](hypothesis-testing.qmd#when-tests-are-wrong), [overfitting](classification.qmd#overfitting), [scraping ethics](web-scraping.qmd#before-scraping), [how web pages are built](web-scraping.qmd#how-web-pages-are-built) |
 | Worked examples with output | [Chocolate vs. butterscotch](hypothesis-testing.qmd#worked-example-chocolate-vs.-butterscotch), [Scraping a roster](web-scraping.qmd#worked-example-scraping-and-cleaning-a-roster), [Mystery Fruit](classification.qmd#worked-example-the-mystery-fruit-1-variable), [Purple Rain](classification.qmd#worked-example-which-album-is-purple-rain-closest-to-2-variables) |
 | Online resources | [Useful resources](#useful-resources) below, plus a Resources section at the end of each new chapter |
-| Reflection | [Notes #3 Reflection](reflection.qmd#notes-3-reflection) |
+| Reflection | [Notes #3 Reflection](reflection.qmd#notes-3-reflection-archived) |
 
 ## Useful Resources {#useful-resources}
 
