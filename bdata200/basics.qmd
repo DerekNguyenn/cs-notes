@@ -176,3 +176,27 @@ titanic <- read_csv("data/titanic.csv", show_col_types = FALSE)
 # size, column types and the first few values of each column
 glimpse(titanic)
 ```
+
+```{r}
+# missing values in every column
+titanic |>
+  summarize(across(everything(), ~ sum(is.na(.))))
+
+# are the missing ages spread evenly across classes?
+titanic |>
+  group_by(class) |>
+  summarize(passengers = n(), pct_missing_age = mean(is.na(age)) * 100)
+```
+
+```{r}
+# categories: any misspellings or unexpected values?
+titanic |> count(survival)
+
+# do any names appear more than once?
+titanic |>
+  group_by(name) |>
+  filter(n() > 1)
+
+# range of the only numerical column
+summary(titanic$age)
+```
