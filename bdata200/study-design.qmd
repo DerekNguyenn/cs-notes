@@ -20,6 +20,14 @@ Data are measurements made by someone, for some reason. Before using a dataset, 
 | Who or what is **missing**? | Ships of 108 m or less, other routes, and any day I didn't download |
 | What is the **population**, and what is the **sample**? | All large ships in the channel; the ones that passed on 24 weekdays |
 
+A good research question can be answered with data I can actually get. It names **who or what** is being studied, the **outcome**, the **comparison**, and the **place and time**.
+
+| Version | Research question | Problem |
+|:-----------|:--------------------------------------------|:-------------------------------|
+| Too broad | Are ships bad for whales? | "Bad" can't be measured, and no place or time is given |
+| Better | Do ships slow down for whales? | Which ships? Slow down to what speed, and compared to when? |
+| Answerable | In the Santa Barbara Channel, do large ships slow to 10 knots during whale season more often than the rest of the year? | None: the outcome, comparison, place and time are all there |
+
 
 ## Study Designs
 
