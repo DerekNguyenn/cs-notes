@@ -163,3 +163,12 @@ trips |>
   group_by(season) |>
   summarize(n_trips = n(), pct_slow = mean(avg_speed <= 10) * 100)
 ```
+
+**Reading the output:**
+
+- **Center:** the in-season median is 9.7 knots, just under the request. Off season it's 12.7.
+- **Shape:** in season, trips pile up right around the dashed line with a long tail to the right. That tail pulls the mean (10.7) above the median, so I use the median. Off season, speeds are spread from about 9 to 19 with no single peak.
+- **Outliers:** all 12 are fast in-season trips, and 11 of them are from 2019. They aren't errors. They're ships that didn't slow down, and they're a clue that 2019 was different from the later years.
+- **Odd rows:** 15 trips have fewer than 10 positions, when a typical trip has over 100. A "trip" is one ship on one calendar day, so a crossing that runs past midnight gets split into two trips. In the original position data, all 15 touch midnight. Without those 15, the shares barely move (64% to 63% in season, 17% to 18% off season).
+
+**Answer:** Ships are slower in season, and many of them go almost exactly the requested speed. The median is the right summary, the years should be compared separately, and the very short trips don't change the pattern. EDA can't tell me if the gap is bigger than chance would produce. That takes a [hypothesis test](hypothesis-testing.qmd).
