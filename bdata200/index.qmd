@@ -35,6 +35,13 @@ Running notes for B DATA 200 at the University of Washington Bothell, Autumn 202
 - Every code chunk uses the native pipe `|>` and `<-` for assignment (see [Assignment Operators](workflow.qmd#assignment-operators)).
 - Packages: `tidyverse` (dplyr, ggplot2, tidyr, readr, stringr, lubridate) and `nycflights13` (the `flights` data). `mpg` comes with ggplot2. Newer chapters also use `infer`, `rvest`, `janitor` and `knitr`.
 
+## What's new in Notes #5 {#whats-new-in-notes-5}
+
+- New page: [Topic & Example Guide](examples-guide.qmd)
+- Five new worked examples: [importing](basics.qmd#worked-example-importing-and-inspecting-the-titanic-data), [all five data moves](groups.qmd#all-five-data-moves), [joining](joins.qmd#flights-in-the-rain), [EDA](eda.qmd#worked-example-exploring-ship-speeds) and [visualization](plots.qmd#worked-example-from-a-first-draft-to-a-finished-plot)
+- Every older worked example now says why I'd use the code and how to read the output
+- New sections: [Grammar of Graphics](plots.qmd#grammar-of-graphics) (Day 16), [Data and Research Questions](study-design.qmd#research-questions), [Reproducible Workflow](workflow.qmd#reproducible-workflow), [Where This Fits in Machine Learning](classification.qmd#machine-learning)
+
 ## What's new in Notes #3
 
 - New chapters: [Hypothesis Testing & Simulation](hypothesis-testing.qmd) (Day 11), [Web Scraping](web-scraping.qmd) (Day 13), [Classification with k-NN](classification.qmd) (Days 14–15)
