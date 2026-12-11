@@ -8,21 +8,29 @@ pagetitle: "Reflection & To-do"
 
 1.  **How has your understanding of what it means to work with data changed throughout this course? What do you now consider when approaching a dataset that you might not have considered before?**
 
-    TODO: answer
+    When I took my first introductory statistics class, I often felt like the data sets I was working on were an afterthought and merely something to crunch numbers on into the homework platform. Learning to program in R, as well as getting to choose on a topic I care about for our data story, really helped bridge that disconnect.
+
+    Going forward, one consideration I want to be more cognizant about making when approaching a dataset is how it was designed and who made it. A good analysis and visualization(s) starts from the source, so a couple things I've started looking out for are the authors/organizations involved, units used, how missing values are coded, and what one row represents.
 
 2.  **Which data skill or technique from this course do you think will be most useful to you in the future? Explain why and describe a situation in which you might use it.**
 
-    TODO: answer
+    My biggest takeaway from this course is how much planning goes into data wrangling and cleaning. I often think back to the first lecture we had about how computers are very literal with the instructions given, and another one where we broke out into small groups to discuss how to clean a messy dataset. Taking this algorithmic approach, including drafting a plan before you even write a single line of code with pseudocode, diagrams, plain English, etc. is a very important problem-solving skill to develop.
+
+    I also want to highlight how much great information was packed in Heather's presentation about communicating to a non-technical audience. Although I can't see myself going into data consulting as a career, there is no doubt in my mind that I will be working with less technically-inclined clients, colleagues, and supervisors — that is just the nature of working in an interdisciplinary field. Outside of data, knowing your audience and tailoring the content you present to them is a valuable skill so what you're trying to communicate doesn't get lost in the jargon.
 
 3.  **What is something about working with data that you find challenging or that you would like to learn more about? What steps would you take to address that challenge?**
 
-    TODO: answer
+    Although it was only for two class sessions, I think the introduction to machine learning and its algorithms were very fascinating. I'm actually unsure of exactly where I would go to dive deeper — Independent study? The higher level computer science courses at UW Bothell? More math? — machine learning in general feels like such a broad topic that I would need to be more specific with what I want to learn, so I am open to ideas!
+
+    One thing I discovered during this course is that I love the underlying math involved in some `dplyr` verbs and other stuff in `tidyverse` such as the joins, pivot, and mutate. This quarter I happened to take introductory linear algebra alongside my data courses, so a lot of my interests were pointing to topics related to matrices like set theory, how a table is structured, and how it can be transformed.
 
 4.  **Think about a data visualization, analysis, or conclusion you encountered this quarter. What is one thing you would now look at more critically than you would have at the beginning of the course?**
 
-    TODO: answer
+    I can't remember if this was from the 200 or 232 class, but I thought about the Kristen Gilbert case while thinking about this question. In particular, in a high-stakes criminal case like this one, it is *very easy* to misrepresent the data in a court room or on the news. I've noticed throughout the quarter when Dr. Lisinker asks the class about reporting a proportion, she would make sure we are very specific about what's the numerator and denominator. Compare "40 vs. 34 deaths" with "15.5% vs. 2.4% of shifts." The counts make the two groups look almost even, but the proportions show that a death was about 6 times as likely on one of her shifts, because she worked far fewer shifts.
 
-## Notes #3 Reflection
+    Cases like these have made me more critical, if not skeptical, about figures being reported. Going forward, I'm taking extra care in doing my due diligence with determining out of how many, and are the groups being compared actually alike. And, of course, is the claim causal or an association? What kind of claims does the data and design allow?
+
+## Notes #3 Reflection (archived)
 
 1.  **What has been the most challenging non-coding concept or topic thus far? Do you have any lingering questions?**
 
@@ -36,8 +44,8 @@ pagetitle: "Reflection & To-do"
 
     Lingering questions:
 
-    -   When should I use `as.numeric()` vs. `parse_number()`? My rule so far: `as.numeric()` when the text is already just a number, `parse_number()` when there's extra text around it.
-    -   Why does `as.numeric()` on a factor return the level codes (1, 2, ...) instead of the numbers I can see? (`factor(c("10", "5"))` becomes `1 2`, so it needs `as.numeric(as.character(x))`.)
+    - When should I use `as.numeric()` vs. `parse_number()`? My rule so far: `as.numeric()` when the text is already just a number, `parse_number()` when there's extra text around it.
+    - Why does `as.numeric()` on a factor return the level codes (1, 2, ...) instead of the numbers I can see? (`factor(c("10", "5"))` becomes `1 2`, so it needs `as.numeric(as.character(x))`.)
 
 3.  **How have you been utilizing your Data 200 Notebook?**
 
@@ -49,7 +57,7 @@ pagetitle: "Reflection & To-do"
 
     I'm fairly confident I can communicate what I've learned to a non-technical audience. Tutoring gave me a lot of practice explaining ideas to people with very different backgrounds. I also think it's one of the most important skills the School of Interdisciplinary Arts & Sciences asks its students to develop, especially in data studies, where an analysis is only useful if the people relying on it can understand what it means.
 
-## Notes #2 Reflection
+## Notes #2 Reflection (archived)
 
 1.  **What topics or concepts have been the most trouble since Notes #1?**
 
@@ -93,24 +101,3 @@ pagetitle: "Reflection & To-do"
 3.  **What is something that I could do to help your learning in this class?**
 
     I already like the current flow of the pre-class readings and working on an in-class activity each session. The only minor feedback I have would be a request for you to prefix the activity .zips with the class section (ex. `200_Day5.zip`, `232_Day6.zip`). Since I'm in both of our BDATA sections, my activities get marked as a duplicate when I go to download them.
-
-## To-do List
-
-### Notes #2 - October 29, 2026
-
-- [ ] Start syncing in-class activities to the GitHub repository for archiving and "deeper dives."
-- [x] Complete the code implementation under [Cleaning Messy Survey Answers](tidying.qmd#cleaning-messy-survey-answers)
-- [x] Write a checklist for evaluating a join (*did the join actually do what it was supposed to do?*) ([Checking a Join](joins.qmd#join-checklist))
-- [x] Notes on `%in%` operator ([Data Basics](basics.qmd#matching-several-values-in))
-- [x] Notes on using the `c()` function ([Data Basics](basics.qmd#vectors-and-c))
-- [x] Storing values into variables: how and when its useful in R ([Data Basics](basics.qmd#storing-values-in-variables))
-
-### Done since Notes #1
-
-- [x] Replace longer code in table cells with real code chunks ([Plots](plots.qmd))
-- [x] Table of contents: the sidebar on the website, and `toc: true` in the PDF
-- [x] Chunk options `error`, `message`, `label`, `warning`, `echo`, `include` ([Workflow](workflow.qmd))
-- [x] Trend lines with `geom_smooth()` ([Plots](plots.qmd))
-- [x] EDA reading notes: center, spread, outliers, variation, covariation ([EDA](eda.qmd))
-- [x] Pseudocode before worked examples
-- [x] Look up the `<-` vs `=` convention ([Workflow](workflow.qmd))
