@@ -28,6 +28,16 @@ A good research question can be answered with data I can actually get. It names 
 | Better | Do ships slow down for whales? | Which ships? Slow down to what speed, and compared to when? |
 | Answerable | In the Santa Barbara Channel, do large ships slow to 10 knots during whale season more often than the rest of the year? | None: the outcome, comparison, place and time are all there |
 
+The wording also decides the method:
+
+| Type of question | Sounds like | What it needs |
+|:-----------------|:-------------------------------|:---------------------------------------|
+| **Describe** | What share of trips were slow? | Summaries and plots ([EDA](eda.qmd)) |
+| **Compare / relate** | Do speeds differ by season? | A comparison plus a check against chance ([Hypothesis Testing](hypothesis-testing.qmd)) |
+| **Cause** | Does the program *make* ships slow down? | A randomized experiment, or very careful wording |
+| **Predict** | Which group does a new case belong to? | A model tested on new data ([Classification](classification.qmd)) |
+
+!! My ship question is a **compare** question. The answer can be "slower in season," but not "slower **because of** the program," since March and August also differ in weather and traffic.
 
 ## Study Designs
 
