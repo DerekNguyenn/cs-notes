@@ -140,3 +140,26 @@ ggplot(trips, aes(x = avg_speed)) +
   facet_wrap(~ season, ncol = 1) +
   labs(x = "Average speed (knots)", y = "Number of trips")
 ```
+
+```{r}
+# unusual values: 1.5 x IQR rule, done separately within each season
+trips |>
+  group_by(season) |>
+  mutate(upper_limit = quantile(avg_speed, 0.75) + 1.5 * IQR(avg_speed)) |>
+  ungroup() |>
+  filter(avg_speed > upper_limit) |>
+  count(season, year)
+```
+
+```{r}
+# odd rows: trips built from only a few recorded positions
+trips |>
+  filter(positions < 10) |>
+  nrow()
+
+# does the pattern hold without them?
+trips |>
+  filter(positions >= 10) |>
+  group_by(season) |>
+  summarize(n_trips = n(), pct_slow = mean(avg_speed <= 10) * 100)
+```
