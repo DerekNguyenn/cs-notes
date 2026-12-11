@@ -154,3 +154,24 @@ scale_fill_manual(values = c("First" = "cornflowerblue",
                              "Second" = "mediumvioletred",
                              "Third" = "darkgoldenrod1"))
 ```
+
+## Worked Example: From a First Draft to a Finished Plot
+
+*Data from the 10/12 in-class activity (Day 4)*
+
+**Question:** Did a Titanic passenger's chance of surviving depend on their ticket class?
+
+**What the code does and why:** The first plot is the quick version. The second changes `position`, adds facets, and sets the colors, labels and theme. I use `position = "fill"` when groups are different sizes and I care about **rates**: it stretches every bar to 100%, so the colored part can be compared straight across.
+
+**Pseudocode:** class on the x-axis, survival as the fill → check if counts answer the question → switch to proportions → split by sex → add labels and colors
+
+```{r}
+#| fig-height: 3.2
+titanic <- read_csv("data/titanic.csv", show_col_types = FALSE)
+
+# first draft: geom_bar() counts passengers and stacks them
+ggplot(titanic, aes(x = class, fill = survival)) +
+  geom_bar()
+```
+
+**Reading the first draft:** Third class has the tallest bar, and its "Survived" part looks about as big as first class's. That makes the two classes look similar, but third class had more than twice as many passengers. Counts answer "how many?" and my question is "what share?"
