@@ -8,6 +8,19 @@ pagetitle: "Study Design & Data Ethics"
 
 The design of a study decides which conclusions the data can support, before any code is written.
 
+## Data and Research Questions {#research-questions}
+
+Data are measurements made by someone, for some reason. Before using a dataset, I want to know:
+
+| Ask | Example: the ship data in my Data Story |
+|:------------------------------|:------------------------------------------------|
+| What is **one row**? (the case) | One large ship on one day |
+| What are the **variables**, and are they categorical or numerical? | Season (categorical); average speed in knots and length in meters (numerical) |
+| **Who** collected it, and **why**? | Ships broadcast their position so they don't collide. Nobody collected it to study whales. |
+| Who or what is **missing**? | Ships of 108 m or less, other routes, and any day I didn't download |
+| What is the **population**, and what is the **sample**? | All large ships in the channel; the ones that passed on 24 weekdays |
+
+
 ## Study Designs
 
 | Design | What happens | Can show causation? | Watch out for |
