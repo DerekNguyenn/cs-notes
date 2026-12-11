@@ -90,6 +90,8 @@ Taylor Swift covered "Purple Rain" and wants it on whichever of *1989*, *folklor
 
 **Question:** Using the 5 nearest songs, which album should Purple Rain go on?
 
+**What the code does and why:** Same idea as the fruit, but with two variables, so the distance is a straight line on a scatterplot (the Pythagorean theorem). I use Euclidean distance whenever similarity depends on more than one number.
+
 **Pseudocode:** Euclidean distance from Purple Rain to every song → 5 smallest → count albums → majority wins.
 
 ```{r}
@@ -99,16 +101,19 @@ purple_rain <- c(danceability = 13.48, loudness = 47.39)
 
 nearest <- songs |>
   mutate(
-    dx = Danceability - purple_rain["danceability"],
+    dx = Danceability - purple_rain["danceability"], # horizontal gap
     dy = Loudness - purple_rain["loudness"],
     distance = sqrt(dx^2 + dy^2) # squaring removes the sign, so no abs() needed
   ) |>
-  slice_min(distance, n = 5)
+  slice_min(distance, n = 5) # the 5 nearest neighbors
 
 nearest |> select(Track, Album, distance)
 
+# each neighbor votes for its own album
 nearest |> count(Album, sort = TRUE)
 ```
+
+**Reading the output:** The first table lists the neighbors from closest to farthest. The distances have no unit. They only mean something compared to each other. The second table is the vote.
 
 **Answer:** `r sum(nearest$Album == "folklore")` of the 5 closest songs are on *folklore*, so Purple Rain goes on **folklore**. That's stronger evidence than just the single closest song (`r nearest$Track[1]`), because one song can be unusual for its album.
 
