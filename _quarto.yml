@@ -31,6 +31,8 @@ website:
       contents:
         - href: bdata200/index.qmd
           text: Course home
+        - href: bdata200/examples-guide.qmd
+          text: Topic & Example Guide
         - section: "R Workflow"
           contents:
             - href: bdata200/workflow.qmd

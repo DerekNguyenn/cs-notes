@@ -27,6 +27,8 @@ When adding a new chapter page, add an include line for it here too.
 
 Online version, with search: <https://dereknguyenn.github.io/cs-notes/bdata200/>
 
+{{< include examples-guide.qmd >}}
+
 {{< include workflow.qmd >}}
 
 {{< include basics.qmd >}}
