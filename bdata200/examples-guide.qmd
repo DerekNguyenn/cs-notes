@@ -1,0 +1,40 @@
+---
+pagetitle: "Topic & Example Guide"
+---
+
+# Topic & Example Guide {#sec-examples-guide}
+
+Where to find each topic and worked example in these notes.
+
+## Topics
+
+| Topic | Where |
+|:-----------------------------|:--------------------------------------------------------|
+| Data, research questions and study design | [Data and Research Questions](study-design.qmd#research-questions), [Study Design & Data Ethics](study-design.qmd) |
+| RStudio, reproducible workflows, file organization | [Workflow & Reminders](workflow.qmd), [Reproducible Workflow](workflow.qmd#reproducible-workflow) |
+| Importing, exploring, wrangling and EDA | [Data Basics](basics.qmd), [Rows & Columns](rows-columns.qmd), [Groups & Summaries](groups.qmd), [Tidying](tidying.qmd), [Joins](joins.qmd), [EDA](eda.qmd) |
+| Data visualization | [Plots with ggplot2](plots.qmd), [Grammar of Graphics](plots.qmd#grammar-of-graphics), [Choosing a Plot](models.qmd#choosing-a-plot) |
+| Statistical reasoning and inference | [Hypothesis Testing & Simulation](hypothesis-testing.qmd), [Choosing Plots & Models](models.qmd) |
+| Web scraping | [Web Scraping](web-scraping.qmd) |
+| Intro to machine learning | [Where This Fits in Machine Learning](classification.qmd#machine-learning), [Classification with k-NN](classification.qmd) |
+
+## Worked Examples
+
+Each example has the question, what the code does and why I'd use it, commented code, the output, and how to read it.
+
+| \# | Category | Example |
+|:--:|:------------------------------|:-------------------------------------------------|
+| 1 | Importing and inspecting data | [Importing and Inspecting the Titanic Data](basics.qmd#worked-example-importing-and-inspecting-the-titanic-data) |
+| 2 | dplyr data moves | [Who Survived the Titanic? (All Five Data Moves)](groups.qmd#all-five-data-moves) |
+| 3 | dplyr data moves | [Most Delayed Departures by NYC Airport](groups.qmd#worked-example-most-delayed-departures-by-nyc-airport) |
+| 4 | dplyr data moves | [Flights to Seattle with the Longest Delays](rows-columns.qmd#worked-example-flights-to-seattle-with-the-longest-delays) |
+| 5 | dplyr data moves | [Point Values for a Deck of Cards](rows-columns.qmd#deck-of-cards) |
+| 6 | Cleaning text | [Cleaning Messy Survey Answers](tidying.qmd#cleaning-messy-survey-answers) |
+| 7 | Joining datasets | [Do Flights Leave Later in the Rain?](joins.qmd#flights-in-the-rain) |
+| 8 | Exploratory data analysis | [Exploring Ship Speeds](eda.qmd#worked-example-exploring-ship-speeds) |
+| 9 | Data visualization | [From a First Draft to a Finished Plot](plots.qmd#worked-example-from-a-first-draft-to-a-finished-plot) |
+| 10 | Web scraping | [Scraping and Cleaning a Roster](web-scraping.qmd#worked-example-scraping-and-cleaning-a-roster) |
+| 11 | Modeling | [Study Hours and Exam Scores](models.qmd#worked-example-study-hours-and-exam-scores) |
+| 12 | Inference | [Chocolate vs. Butterscotch](hypothesis-testing.qmd#worked-example-chocolate-vs.-butterscotch) |
+| 13 | Machine learning | [The Mystery Fruit](classification.qmd#worked-example-the-mystery-fruit-1-variable) |
+| 14 | Machine learning | [Which Album Is Purple Rain Closest To?](classification.qmd#worked-example-which-album-is-purple-rain-closest-to-2-variables) |
