@@ -64,6 +64,12 @@ model_data <- tibble(
   score       = c(52, 55, 61, 60, 64, 70, 68, 74, 77, 79, 85, 87)
 )
 
+# plot first: is a straight line reasonable?
+ggplot(model_data, aes(x = study_hours, y = score)) +
+  geom_point() +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE) +
+  labs(x = "Hours studied", y = "Exam score")
+
 fit <- lm(score ~ study_hours, data = model_data) # outcome ~ predictor
 coef(fit)
 ```
