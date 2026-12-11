@@ -175,3 +175,30 @@ ggplot(titanic, aes(x = class, fill = survival)) +
 ```
 
 **Reading the first draft:** Third class has the tallest bar, and its "Survived" part looks about as big as first class's. That makes the two classes look similar, but third class had more than twice as many passengers. Counts answer "how many?" and my question is "what share?"
+
+```{r}
+#| fig-height: 4
+ggplot(titanic, aes(x = class, fill = survival)) +
+  geom_bar(position = "fill", width = 0.7) +      # every bar stretched to 100%
+  facet_wrap(~ sex) +                             # one panel for each sex
+  scale_fill_manual(
+    values = c("Died" = "gray80", "Survived" = "steelblue") # highlight one
+  ) +
+  scale_y_continuous(labels = scales::label_percent()) +    # 0.5 -> 50%
+  labs(
+    title = "Women and first-class passengers were likelier to survive",
+    subtitle = "Share of Titanic passengers who survived, by ticket class",
+    x = "Ticket class",
+    y = "Share of passengers",
+    fill = NULL
+  ) +
+  theme_minimal() +
+  theme(legend.position = "top")
+```
+
+**Reading the output:** Compare the height of the blue part from bar to bar. Each panel has its own sex, so comparing **within** a panel shows the effect of class, and comparing the same class **across** panels shows the effect of sex.
+
+**Answer:** Yes. First class had the highest survival rate for both women and men. But the gap between the two panels is bigger than most of the gaps within them, so sex mattered even more than class. The first draft had the same data and would have missed both points.
+
+- !! `position = "fill"` hides group sizes. A bar for 5 people looks the same as a bar for 500, so say how many are in each group if any are small.
+- The title states the finding and the axis labels say what's measured. Gray for "Died" keeps attention on the group I'm asking about, and blue against gray is readable for colorblind readers.
