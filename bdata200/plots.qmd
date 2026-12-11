@@ -64,6 +64,25 @@ ggplot(mpg, aes(x = displ, y = hwy)) +
 - !! Inside `aes()`, `"steelblue"` is treated as a category with one value. ggplot gives it the first default color (a pinkish red) and makes a legend for it.
 - !! The opposite mistake, `geom_point(color = class)` outside `aes()`, is an error. R finds its own `class()` function instead of the column.
 
+### Global vs. Local Mappings
+
+A mapping in `ggplot()` is **global**, so every layer inherits it. A mapping in a geom is **local** to that layer.
+
+```{r}
+#| layout-ncol: 2
+#| fig-width: 4
+#| fig-height: 3
+# global color: geom_smooth() inherits it and draws one line per drive train
+ggplot(mpg, aes(x = displ, y = hwy, color = drv)) +
+  geom_point() +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE)
+
+# local color: only the points are grouped, so there's one line for all cars
+ggplot(mpg, aes(x = displ, y = hwy)) +
+  geom_point(aes(color = drv)) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE)
+```
+
 ## Quick Reference: Geoms
 
 | Use Case                                       | Function             | Variables                     |
