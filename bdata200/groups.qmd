@@ -70,18 +70,22 @@ mpg |>
 
 **Question:** Which NYC airport has the longest average departure delay?
 
+**What the code does and why:** `group_by()` + `summarize()` turns 336,776 rows into one row per airport. I use this pair whenever a question says "which group" or "for each."
+
 **Pseudocode:** group flights by origin airport → average the departure delay in each group (skip `NA`s for cancelled flights) → count flights per group for context → sort, biggest first.
 
 ```{r}
 #| label: airport-delays
 flights |>
-  group_by(origin) |>
+  group_by(origin) |>                               # one group per airport
   summarize(
-    avg_dep_delay = mean(dep_delay, na.rm = TRUE),
-    n_flights = n()
+    avg_dep_delay = mean(dep_delay, na.rm = TRUE),  # skip cancelled flights
+    n_flights = n()                                 # group size, for context
   ) |>
-  arrange(desc(avg_dep_delay))
+  arrange(desc(avg_dep_delay))                      # longest delay first
 ```
+
+**Reading the output:** Each row is now an airport, not a flight. `avg_dep_delay` is in minutes. `n_flights` shows that every average rests on more than 100,000 flights, so none of them comes from a handful of unusual days.
 
 **Answer:** Newark (EWR) has the longest average departure delay at 15.1 minutes, followed by JFK (12.1) and LaGuardia (10.3).
 
