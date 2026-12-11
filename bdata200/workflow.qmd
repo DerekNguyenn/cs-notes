@@ -53,6 +53,23 @@ An analysis is **reproducible** if someone else, or me in three months, can star
 | Render often | Rendering starts from an empty session, so it catches code that only works because of something left in my Environment | Cmd + Shift + K |
 | Track changes with Git | I can see what changed and undo it | This site and my Data Story are both on GitHub |
 
+How I organized my Data Story:
+
+``` text
+200_DataStory/
+    raw/                          daily AIS files, never edited (19 GB)
+    whale-vsr-data-story/
+        build_channel_csv.R       step 1: raw files -> one small csv
+        ais_sb_channel_<date>.csv output of step 1
+        permutation_test.R        step 2: the hypothesis test
+        index.qmd                 step 3: the story, reads the small csv
+        images/
+```
+
+- The raw files are far too big to load on every render or to put on GitHub, so step 1 runs once and saves a small file for everything else to use
+- The date in the file name shows which version of the data a result came from
+- !! Restart R (Session → Restart R) and render before submitting. If it only runs with my leftover objects, it isn't reproducible.
+- More: [R4DS Ch. 6: Scripts and projects](https://r4ds.hadley.nz/workflow-scripts.html)
 
 ## Keyboard Shortcuts
 
