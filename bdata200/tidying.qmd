@@ -99,7 +99,9 @@ long |>
 
 ## Cleaning Messy Survey Answers
 
-The raw class survey had free-text answers like `"45 minutes"`, `"1 hr"`, and `"30"` in a minutes column. Write the cleaning steps in order before coding:
+The raw class survey had free-text answers like `"45 minutes"`, `"1 hr"`, and `"30"` in a minutes column. Write the cleaning steps in order before coding.
+
+**What the code does and why:** `str_to_lower()`, `str_detect()` and `parse_number()` turn free-text answers into one numerical column in the same unit. I use this when people typed their own answers, because `mean()` can't use `"45 minutes"`.
 
 **Pseudocode:**
 
@@ -135,6 +137,8 @@ survey_clean |>
   filter(is.na(minutes)) |>
   count(routine_min)
 ```
+
+**Reading the output:** compare `routine_min` (what people typed) to `minutes` (what I can analyze). `"1.5 hours"` became 90 and `"2 Hrs"` became 120, so the hour rule works. The second table lists every answer that didn't convert, which is only `"idk"`.
 
 - `"idk"` has no number, so it stays `NA`. Making up a value would be guessing.
 - !! `parse_number()` keeps only the **first** number, so `"1 hr 30 min"` would become 60 minutes instead of 90. Check the unique answers first (`count(routine_min)`) to see which formats are actually in the data.
