@@ -55,6 +55,8 @@ library(nycflights13)
 - 2 through 10 are worth their rank
 - Face cards Jack, Queen and King are worth 10
 
+**What the code does and why:** `mutate()` adds a column, and `if_else()` picks its value with a yes/no rule. I use this when a new variable depends on a condition and typing 52 values by hand would be slow and easy to get wrong.
+
 **Pseudocode:**
 
 1. Read in the deck
@@ -79,6 +81,8 @@ deck_points <- deck |>
 # spot-check one card for each rule
 deck_points |> slice(c(1, 10, 13))
 ```
+
+**Reading the output:** There's one row for each kind of card. The Ace became 1, the 10 kept its rank, and the King became 10, so all three rules worked. The `<dbl>` under `point_value` confirms it's a number, so I can average it.
 
 !! In Notes #1 this chunk started with `filter(Face == "No")`, which removed the face cards before the `Face == "Yes"` line could ever run. Filter *after* assigning values if you only want some cards:
 
