@@ -118,6 +118,8 @@ page <- read_html("data/roster-page.html") # a saved page works just like a URL
 
 **Question:** Which positions score the most, and what share of each player's 2- and 3-point shots go in?
 
+**What the code does and why:** `rvest` finds the two tables in the page's HTML and turns them into tibbles, then dplyr joins and cleans them. I use this when the data I need is shown on a web page but there's no download button. Most of the code is cleanup, which is normal for scraped data.
+
 **Pseudocode:**
 
 1.  Select each table by its id, turn it into a tibble, clean the names
@@ -171,6 +173,8 @@ players |>
     digits = 1
   )
 ```
+
+**Reading the output:** Each row is one player with columns from both tables, so the join worked. Height is now a number, the birth month was pulled out of a real date, and the extra lowercase country code is gone. `Shooting %` counts 2- and 3-point shots together.
 
 **Answer:** In this made-up data, the point guard scores the most per game (18.4), and the center makes the highest share of shots (57%), mostly because nearly all of Player C's shots are 2-pointers.
 
