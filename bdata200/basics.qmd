@@ -200,3 +200,13 @@ titanic |>
 # range of the only numerical column
 summary(titanic$age)
 ```
+
+**Reading the output:**
+
+- `glimpse()`: 1,309 rows and 5 columns. One row is one passenger. `age` is `<dbl>`, so I can take its mean. The other four are `<chr>`.
+- Missing values: only `age` has any, but there are 263 of them (about 20%). They aren't spread evenly: 29% of third class is missing an age, compared to 6% of second class.
+- `count(survival)`: exactly two clean categories, so `survival == "Survived"` will catch everyone who lived.
+- Repeated names: two names appear twice, but the ages are different, so they look like different people who share a name. I keep them.
+- `summary()`: ages run from 0.17 (a 2-month-old) to 80. Values under 1 are babies. Ages like 34.5 look like estimates, not errors.
+
+**Answer:** The file is tidy and the types are right. The one problem is `age`: any result that uses it leaves out a fifth of the passengers, and third class most of all.
