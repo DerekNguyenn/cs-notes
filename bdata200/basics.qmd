@@ -158,3 +158,21 @@ flights |>
 
 - !! Typing a result by hand (`78.46 - 72.46`) breaks as soon as the data change. Compute it and save it instead.
 - Names: lowercase with `_` (snake_case), and not the same as a column name. A variable called `dest` gets confusing inside `filter()`.
+
+## Worked Example: Importing and Inspecting the Titanic Data
+
+*From the 10/12 in-class activity (Day 4)*
+
+**Question:** What's in the Titanic passenger file, and is it ready to analyze?
+
+**What the code does and why:** `read_csv()` turns the file into a tibble, then a few one-line checks show me the size, the column types, the missing values and any repeated names. I run these before anything else because every later result depends on them. A number stored as text or a column full of `NA`s is easy to fix now and hard to notice later.
+
+**Pseudocode:** import → check size and types → count missing values → count categories → look for duplicates
+
+```{r}
+# import: the path is relative to this .qmd, so it works on any computer
+titanic <- read_csv("data/titanic.csv", show_col_types = FALSE)
+
+# size, column types and the first few values of each column
+glimpse(titanic)
+```
