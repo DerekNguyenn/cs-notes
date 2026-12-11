@@ -8,7 +8,6 @@ toc: false
 ## Notice for Dr. Lisinker - Dec. 11, 2026
 
 - **Backup PDF:** [Download the full course notes](bdata200-notes.pdf).
-- **Feedback addressed:** [Feedback Log](feedback-log.qmd) lists each Notes #1 comment and where it was fixed
 - **Notes #5 (final):** the [Topic & Example Guide](examples-guide.qmd) lists where each required topic and all 14 worked examples are
 - Reflection can be found under [Reflection & To-do](reflection.qmd)
 - **What's new since Notes #3:** see [below](#whats-new-in-notes-5), along with [useful resources](#useful-resources)
@@ -19,7 +18,7 @@ Running notes for B DATA 200 at the University of Washington Bothell, Autumn 202
 ## Chapters
 
 | Part | Chapters |
-|:-----------------|:-----------------------------------------------------|
+|:------------------|:----------------------------------------------------|
 | Start here | [Topic & Example Guide](examples-guide.qmd) |
 | R Workflow | [Workflow & Reminders](workflow.qmd) · [Data Basics](basics.qmd) |
 | Wrangling | [Rows & Columns](rows-columns.qmd) · [Groups & Summaries](groups.qmd) · [Tidying](tidying.qmd) · [Joins](joins.qmd) · [Web Scraping](web-scraping.qmd) |
@@ -54,7 +53,7 @@ Running notes for B DATA 200 at the University of Washington Bothell, Autumn 202
 ### Notes #3 checklist
 
 | Requirement | Where |
-|:----------------------|:---------------------------------------------------------|
+|:--------------------|:--------------------------------------------------|
 | Coding topics | `infer` pipeline ([Hypothesis Testing](hypothesis-testing.qmd)), `rvest` + cleaning ([Web Scraping](web-scraping.qmd)), distances and train/test split ([Classification](classification.qmd)), [`c()` / `%in%` / variables](basics.qmd#vectors-and-c), [join checks](joins.qmd#join-checklist) |
 | Non-coding topics | [Reading a p-value](hypothesis-testing.qmd#reading-a-p-value), [Type I/II errors and power](hypothesis-testing.qmd#when-tests-are-wrong), [overfitting](classification.qmd#overfitting), [scraping ethics](web-scraping.qmd#before-scraping), [how web pages are built](web-scraping.qmd#how-web-pages-are-built) |
 | Worked examples with output | [Chocolate vs. butterscotch](hypothesis-testing.qmd#worked-example-chocolate-vs.-butterscotch), [Scraping a roster](web-scraping.qmd#worked-example-scraping-and-cleaning-a-roster), [Mystery Fruit](classification.qmd#worked-example-the-mystery-fruit-1-variable), [Purple Rain](classification.qmd#worked-example-which-album-is-purple-rain-closest-to-2-variables) |
@@ -64,7 +63,7 @@ Running notes for B DATA 200 at the University of Washington Bothell, Autumn 202
 ## Useful Resources {#useful-resources}
 
 | Resource | What it's good for |
-|:------------------------------------|:-----------------------------------------------|
+|:-------------------------------|:---------------------------------------|
 | [R for Data Science (2e)](https://r4ds.hadley.nz/) | The main tidyverse reference: [joins](https://r4ds.hadley.nz/joins.html), [logical vectors and `%in%`](https://r4ds.hadley.nz/logicals.html), [web scraping](https://r4ds.hadley.nz/webscraping.html) |
 | [Introduction to Modern Statistics](https://openintro-ims.netlify.app/foundations-randomization.html) | Hypothesis testing by randomization (our course textbook) |
 | [infer package](https://infer.tidymodels.org/) | Simulation-based tests in R |
