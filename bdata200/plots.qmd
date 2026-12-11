@@ -88,6 +88,7 @@ ggplot(mpg, aes(x = displ, y = hwy)) +
 | Use Case                                       | Function             | Variables                     |
 |:-----------------------------------------------|:---------------------|:------------------------------|
 | **Histogram**: distribution of one number      | `geom_histogram()`   | 1 numerical                   |
+| **Density plot**: smoothed histogram, good for overlapping groups | `geom_density(alpha = 0.6)` | 1 numerical (+ 1 categorical as `fill`) |
 | **Boxplot**: spread and outliers               | `geom_boxplot()`     | 1 numerical (+ 1 categorical) |
 | **Bar graph**: count each category             | `geom_bar()`         | 1 categorical                 |
 | **Scatterplot**: relationship between two numbers | `geom_point()`    | 2 numerical                   |
@@ -190,6 +191,7 @@ ggplot(mpg, aes(x = displ, y = hwy)) +
 | Color by a variable                              | `aes(color = )` / `aes(fill = )`   | `aes(x = displ, y = hwy, color = class)`    |
 | Choose a color for each category (bars)          | `scale_fill_manual()`              | see the chunk below                         |
 | Choose a color for each category (points, lines) | `scale_color_manual()`             | see the chunk below                         |
+| Sort categories by a number                      | `fct_reorder()`                    | `aes(x = fct_reorder(class, hwy), y = hwy)` |
 | List R's color names                             | `colors()`                         | Run in the Console; hex codes work too: `"#4682B4"` |
 | Change the overall look                          | `theme_*()`                        | `theme_minimal()`, `theme_bw()`, `theme_classic()` |
 | Save a plot as an object                         | `<-`                               | `my_plot <- ggplot(mpg, aes(x = class)) + geom_bar()` |
