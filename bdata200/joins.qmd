@@ -206,6 +206,19 @@ flights |>
   nrow()
 ```
 
+```{r}
+flights_rain |>
+  filter(!is.na(precip)) |>                        # need a weather record
+  mutate(conditions = if_else(precip > 0, "Rain", "No rain")) |>
+  group_by(conditions) |>
+  summarize(
+    n_flights = n(),
+    median_delay = median(dep_delay, na.rm = TRUE),
+    mean_delay = mean(dep_delay, na.rm = TRUE),
+    pct_cancelled = mean(is.na(dep_time)) * 100    # no departure time
+  )
+```
+
 ## Set Operations (compare whole rows)
 
 Set operations need tables with the **same columns** and compare entire rows, not a chosen key.
