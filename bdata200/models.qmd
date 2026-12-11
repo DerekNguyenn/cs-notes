@@ -56,6 +56,8 @@ $$\hat{y} = b_0 + b_1 x$$
 
 **Question:** How much does the predicted exam score go up per extra hour of studying?
 
+**What the code does and why:** `lm()` finds the straight line that fits the points best, and `coef()` prints its intercept and slope. I use it when I want a number for "how much does y change when x goes up by one?" and a scatterplot already looks roughly straight.
+
 **Pseudocode:** plot hours vs. score → fit a line with `lm()` → read the slope with `coef()` → interpret it with units.
 
 ```{r}
@@ -73,6 +75,8 @@ ggplot(model_data, aes(x = study_hours, y = score)) +
 fit <- lm(score ~ study_hours, data = model_data) # outcome ~ predictor
 coef(fit)
 ```
+
+**Reading the output:** The points stay close to the line with no curve, so a straight line is a fair summary. Under `coef()`, `(Intercept)` is the predicted score at 0 hours, and `study_hours` is the slope: the points gained per extra hour.
 
 - `lm()` makes the model but prints nothing; save it with `<-` and use `coef()` to see the numbers
 - !! Formula order is `outcome ~ predictor` (y \~ x)
