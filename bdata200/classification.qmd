@@ -13,6 +13,17 @@ library(tidyverse)
 
 **Classification** means predicting a **category** (fruit type, album) for a new case from cases whose category I already know. k-nearest neighbors (k-NN) does this by finding the known cases that are **most similar** to the new one and letting them vote.
 
+## Where This Fits in Machine Learning {#machine-learning}
+
+**Machine learning** means letting a computer find patterns in example data and use them on new cases, instead of me writing the rules by hand. I never told the model "quiet songs are *folklore*." It worked that out from the songs it was given.
+
+| Type | What it learns from | Output | Example in my notes |
+|:----------------------|:--------------------------|:-----------------|:----------------------------|
+| **Supervised**: classification | Cases with known **categories** | A category | k-NN on this page |
+| **Supervised**: regression | Cases with known **numbers** | A number | Predicting exam scores with `lm()` ([Models](models.qmd)) |
+| **Unsupervised** | Cases with **no** known answer | Groups the computer finds itself | Not covered in these notes |
+
+
 ## The k-NN Algorithm
 
 1.  Choose **k**, the number of neighbors
