@@ -99,13 +99,17 @@ deck_points |>
 
 **Question:** Which flights from NYC to Seattle (SEA) arrived the latest?
 
+**What the code does and why:** `filter()`, `arrange()` and `select()` together answer "show me the most extreme cases." I use this to look at real rows behind a summary, and to spot values that seem impossible.
+
 **Pseudocode:** keep Seattle flights → sort by arrival delay, biggest first → show only the columns that identify the flight.
 
 ```{r}
 flights |>
-  filter(dest == "SEA") |>
-  arrange(desc(arr_delay)) |>
-  select(month, day, carrier, origin, dest, arr_delay)
+  filter(dest == "SEA") |>       # only flights that landed in Seattle
+  arrange(desc(arr_delay)) |>    # latest arrival first
+  select(month, day, carrier, origin, dest, arr_delay) # columns that ID a flight
 ```
+
+**Reading the output:** Each row is one flight, and `arr_delay` is in minutes, so the top row is the latest arrival. The tibble header gives the number of Seattle flights. These are the worst cases, so they say nothing about a typical flight.
 
 **Answer:** Out of 3,923 flights to Seattle, the latest was a Delta flight from JFK on June 24, which arrived 444 minutes (7.4 hours) late.
