@@ -127,12 +127,12 @@ page <- read_html("data/roster-page.html") # a saved page works just like a URL
 
 ```{r}
 roster <- page |>
-  html_element("#roster") |>
-  html_table() |>
-  janitor::clean_names()
+  html_element("#roster") |>   # the table whose id is "roster"
+  html_table() |>              # <table> -> tibble
+  janitor::clean_names()       # easy-to-type column names
 
 per_game <- page |>
-  html_element("#per_game_stats") |>
+  html_element("#per_game_stats") |> # same steps for the stats table
   html_table() |>
   janitor::clean_names()
 
