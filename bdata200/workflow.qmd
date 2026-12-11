@@ -38,6 +38,21 @@ Keep one purpose per chunk. Loading packages and importing data are separate chu
 | **Environment** (top right) | Every object I've made. A good place to check that a dataset loaded with the row count I expected. |
 | **Files / Plots / Help** (bottom right) | The project folder, plot previews and help pages |
 
+## Reproducible Workflow and File Organization {#reproducible-workflow}
+
+An analysis is **reproducible** if someone else, or me in three months, can start from the same raw data, run the code, and get the same results.
+
+| Habit | Why | Example from my projects |
+|:-----------------------|:-------------------------------|:------------------------------|
+| One folder and one `.Rproj` per project | Files are easy to find, and R starts in the right folder | `200 Day 16/`, `200_HW2/` |
+| Relative file paths | `"data/titanic.csv"` works on any computer. `"/Users/derekn/..."` only works on mine. | `read_csv("data/titanic.csv")` |
+| Never edit the raw data | There's always a clean copy to go back to | A `raw/` folder that scripts only read from |
+| Do the cleaning in code | Every change is written down and can be rerun | `build_channel_csv.R` in my Data Story |
+| `set.seed()` before anything random | Same shuffle or split on every render | `set.seed(200)` in [Hypothesis Testing](hypothesis-testing.qmd) |
+| Compute numbers in the text | Results can't go out of date | Inline R code ([Data Basics](basics.qmd#storing-values-in-variables)) |
+| Render often | Rendering starts from an empty session, so it catches code that only works because of something left in my Environment | Cmd + Shift + K |
+| Track changes with Git | I can see what changed and undo it | This site and my Data Story are both on GitHub |
+
 
 ## Keyboard Shortcuts
 
