@@ -29,6 +29,16 @@ From the Day 4 activity, the workflow for every new `.qmd`:
 
 Keep one purpose per chunk. Loading packages and importing data are separate chunks.
 
+## Finding My Way Around RStudio
+
+| Pane | What it's for |
+|:------------------|:-----------------------------------------------------------|
+| **Source** (top left) | The `.qmd` I'm writing. Anything worth keeping goes here. |
+| **Console** (bottom left) | One-off commands like `install.packages()` or `?mpg`. Nothing typed here is saved in the document. |
+| **Environment** (top right) | Every object I've made. A good place to check that a dataset loaded with the row count I expected. |
+| **Files / Plots / Help** (bottom right) | The project folder, plot previews and help pages |
+
+
 ## Keyboard Shortcuts
 
 | I want to...                         | Shortcut            |
