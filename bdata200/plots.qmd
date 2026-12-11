@@ -202,3 +202,8 @@ ggplot(titanic, aes(x = class, fill = survival)) +
 
 - !! `position = "fill"` hides group sizes. A bar for 5 people looks the same as a bar for 500, so say how many are in each group if any are small.
 - The title states the finding and the axis labels say what's measured. Gray for "Died" keeps attention on the group I'm asking about, and blue against gray is readable for colorblind readers.
+
+## Resources
+
+- [R4DS Ch. 9: Layers](https://r4ds.hadley.nz/layers.html): mapping vs. setting, geoms, facets and position adjustments
+- [R4DS Ch. 11: Communication](https://r4ds.hadley.nz/communication.html): titles, labels, scales and themes for a finished plot
