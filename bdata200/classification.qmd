@@ -49,6 +49,8 @@ library(tidyverse)
 
 **Question:** A newly discovered fruit has 10 seeds. Is it a berry, citrus, drupe, or pome?
 
+**What the code does and why:** `mutate()` measures how far each known fruit is from the mystery one, `slice_min()` keeps the closest, and `count()` holds the vote. I use k-NN when I have cases with known categories and want to label a new one, and being similar on the variables should mean being in the same category.
+
 **Pseudocode:** distance = \|seeds − 10\| for every known fruit → sort by distance → $k = \lceil \sqrt{n} \rceil$ → count the classes among the k closest → majority wins.
 
 ```{r}
@@ -56,9 +58,10 @@ fruit <- read_csv("data/fruits-data.csv", show_col_types = FALSE)
 mystery_seeds <- 10
 
 fruit_dist <- fruit |>
-  mutate(distance = abs(num_seeds - mystery_seeds)) |>
-  arrange(distance)
+  mutate(distance = abs(num_seeds - mystery_seeds)) |> # gap in seed count
+  arrange(distance)                                    # most similar first
 
+# look at the neighbors before voting
 fruit_dist |>
   select(name, category, num_seeds, distance) |>
   head(7)
@@ -72,6 +75,8 @@ fruit_dist |>
   slice_min(distance, n = k) |>  # the k closest (keeps ties, so check the row count)
   count(category, sort = TRUE)
 ```
+
+**Reading the output:** In the first table, a distance of 0 means the same number of seeds as the mystery fruit. In the last table, `n` is the number of votes each category got from the k closest fruits.
 
 **Answer:** With k = `r k`, the closest fruits are 3 pomes and 2 citrus fruits, so the Mystery Fruit is classified as a **pome**.
 
