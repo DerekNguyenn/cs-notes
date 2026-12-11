@@ -111,3 +111,10 @@ titanic |>
   ) |>
   arrange(desc(pct_survived))
 ```
+
+**Reading the output:** Each row is one class-and-sex group. Read `pct_survived` next to `passengers`: third-class men and first-class men had almost the same number of survivors (45 and 47), but there were twice as many third-class men, so their rate was half as high.
+
+**Answer:** Sex mattered most, then class. Women survived at a higher rate than men in every class, from 97% of first-class women down to 44% of third-class women. Even that lowest rate for women beats the highest rate for men (33%, first class). Second-class men did worst, at 8%.
+
+- !! `filter(age >= 18)` silently drops the 263 passengers with a missing age, because `NA >= 18` is `NA` and not `TRUE`. These are results for adults **with a recorded age**.
+- These are observational data, so they describe who survived. They don't show why.
