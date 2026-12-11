@@ -7,6 +7,7 @@ pagetitle: "Joins & Relational Data"
 ```{r}
 #| include: false
 library(tidyverse)
+library(nycflights13)
 ```
 
 *From the 10/21–10/22 in-class activity (Day 7)*
@@ -172,6 +173,38 @@ joined |> filter(is.na(estimate))
 - !! `relationship =` turns check 1 into an error instead of something I have to remember to look at
 - When counts don't match what I expected, the join isn't automatically wrong, but I should be able to **explain** the difference before using the result
 - More: [R4DS Ch. 19: Joins](https://r4ds.hadley.nz/joins.html) and the [dplyr cheatsheet](https://rstudio.github.io/cheatsheets/html/data-transformation.html)
+
+## Worked Example: Do Flights Leave Later in the Rain? {#flights-in-the-rain}
+
+**Question:** Are departure delays from NYC airports longer when it's raining?
+
+**What the code does and why:** The `flights` table knows about delays and the `weather` table knows about rain, but neither can answer the question alone. `left_join()` adds each flight's weather to its row. I use a **left** join because flights are what I'm studying, so I want to keep all of them, even the ones with no weather record.
+
+**Pseudocode:** check the key in `weather` → join by airport and hour → check the row count and the unmatched flights → label rain vs. no rain → compare delays
+
+```{r}
+# keep only the weather columns I need, including the two key columns
+rain <- weather |>
+  select(origin, time_hour, precip)
+
+# is airport + hour unique in the lookup table? (0 rows = yes)
+rain |>
+  count(origin, time_hour) |>
+  filter(n > 1)
+
+# many flights share one weather reading, so this is many-to-one
+flights_rain <- flights |>
+  left_join(rain, by = c("origin", "time_hour"),
+            relationship = "many-to-one")
+
+# row count should not change in a left join on a unique key
+c(before = nrow(flights), after = nrow(flights_rain))
+
+# flights with no weather record at all
+flights |>
+  anti_join(rain, by = c("origin", "time_hour")) |>
+  nrow()
+```
 
 ## Set Operations (compare whole rows)
 
