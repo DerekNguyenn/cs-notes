@@ -84,3 +84,30 @@ flights |>
 ```
 
 **Answer:** Newark (EWR) has the longest average departure delay at 15.1 minutes, followed by JFK (12.1) and LaGuardia (10.3).
+
+## Worked Example: Who Survived the Titanic? (All Five Data Moves) {#all-five-data-moves}
+
+*Data from the 10/12 in-class activity (Day 4)*
+
+**Question:** Among adults, how did survival differ by ticket class and sex?
+
+**What the code does and why:** This is one pipeline with all five main dplyr verbs. `select()` keeps the columns I need, `filter()` keeps the rows I need, `mutate()` makes a column I can average, and `group_by()` + `summarize()` collapse the passengers into one row per group. Most of my analysis code has this shape, so it's a good template to copy from.
+
+**Pseudocode:** keep 4 columns → keep ages 18+ → make a `TRUE`/`FALSE` survived column → group by class and sex → count passengers and find the percent who survived → sort
+
+```{r}
+titanic <- read_csv("data/titanic.csv", show_col_types = FALSE)
+
+titanic |>
+  select(survival, sex, class, age) |>           # only the columns I need
+  filter(age >= 18) |>                           # adults (also drops NA ages)
+  mutate(survived = survival == "Survived") |>   # TRUE / FALSE
+  group_by(class, sex) |>                        # 3 classes x 2 sexes = 6 groups
+  summarize(
+    passengers = n(),
+    survivors = sum(survived),                   # TRUE counts as 1
+    pct_survived = mean(survived) * 100,         # mean of TRUE/FALSE = share TRUE
+    .groups = "drop"                             # remove the grouping when done
+  ) |>
+  arrange(desc(pct_survived))
+```
