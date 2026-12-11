@@ -86,3 +86,8 @@ A data collection plan should name: target population, data source, collection m
 | **Missing options** | Only "car" or "bus" for commuting | Exhaustive options, "select all", "Other" |
 | **Overlapping bins** | 1–2 hrs, 2–3 hrs | Non-overlapping: 1–2, 3–4 |
 | **Measures the wrong thing** | "How much does social media *harm* you?" when the goal is time spent | Measure the predictor and outcome separately |
+
+## Resources
+
+- [IMS Ch. 1: Hello data](https://openintro-ims.netlify.app/data-hello.html): cases, variable types, and explanatory vs. response variables
+- [IMS Ch. 2: Study design](https://openintro-ims.netlify.app/data-design.html): sampling, experiments and observational studies
