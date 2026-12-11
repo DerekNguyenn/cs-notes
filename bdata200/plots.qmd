@@ -36,6 +36,34 @@ Every ggplot is built from the same parts. Naming the part I want to change tell
 | Labels | What does the reader need to be told? | `labs()` |
 | Theme | How should everything that isn't data look? | `theme_*()`, `theme()` |
 
+### Mapping vs. Setting
+
+- **Mapping** (inside `aes()`): the look depends on a **variable**, so ggplot adds a legend
+- **Setting** (outside `aes()`): the look is **one fixed value** for every mark, so there's no legend
+
+| Code | Mapping or setting? | What I get |
+|:----------------------|:-----------------|:---------------------------------|
+| `aes(color = class)` | Mapping | One color per car class |
+| `color = "steelblue"` | Setting | Every point is steel blue |
+| `aes(alpha = year)` | Mapping | Transparency changes with model year |
+| `alpha = 0.5` | Setting | Every point is half see-through |
+
+```{r}
+#| layout-ncol: 2
+#| fig-width: 4
+#| fig-height: 3
+# setting: outside aes(), so the points are steel blue
+ggplot(mpg, aes(x = displ, y = hwy)) +
+  geom_point(color = "steelblue")
+
+# !! inside aes(): the points are NOT steel blue
+ggplot(mpg, aes(x = displ, y = hwy)) +
+  geom_point(aes(color = "steelblue"))
+```
+
+- !! Inside `aes()`, `"steelblue"` is treated as a category with one value. ggplot gives it the first default color (a pinkish red) and makes a legend for it.
+- !! The opposite mistake, `geom_point(color = class)` outside `aes()`, is an error. R finds its own `class()` function instead of the column.
+
 ## Quick Reference: Geoms
 
 | Use Case                                       | Function             | Variables                     |
