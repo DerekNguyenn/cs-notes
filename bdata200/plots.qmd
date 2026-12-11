@@ -20,6 +20,22 @@ ggplot(data, aes(x = ..., y = ...)) +
 - **Each layer is added with a `+` at the end of the line**
 - Pick the geom by the types of variables (more in [Choosing a Plot](models.qmd#choosing-a-plot))
 
+## The Grammar of Graphics {#grammar-of-graphics}
+
+*From the 11/30 in-class activity (Day 16)*
+
+Every ggplot is built from the same parts. Naming the part I want to change tells me which function to look up.
+
+| Part | Question it answers | Code |
+|:----------------|:------------------------------------------|:--------------------|
+| Data | What data am I showing? | `ggplot(data = )` |
+| Aesthetic mapping | Which variables become position, color, size...? | `aes()` |
+| Geometry | What mark stands for the data? | `geom_*()` |
+| Scales | How do values turn into colors, sizes or axis positions? | `scale_*()` |
+| Facets | Should each group get its own panel? | `facet_wrap()` |
+| Labels | What does the reader need to be told? | `labs()` |
+| Theme | How should everything that isn't data look? | `theme_*()`, `theme()` |
+
 ## Quick Reference: Geoms
 
 | Use Case                                       | Function             | Variables                     |
